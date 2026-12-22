@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wootz Solutions — Steel, EPCM, Railway/Aviation &amp; Fire Tender Hub</title>
+<style>
+  :root {
+    --bg: #0b1120;
+    --bg-elev: #111a2e;
+    --bg-card: #15213a;
+    --bg-hover: #1b2a4a;
+    --border: #253453;
+    --text: #e6ecf8;
+    --text-muted: #93a4c7;
+    --accent: #38bdf8;
+    --accent-2: #f59e0b;
+    --fire: #ef4444;
+    --fire-soft: rgba(239,68,68,0.16);
+    --green: #10b981;
+    --green-soft: rgba(16,185,129,0.16);
+    --purple: #a78bfa;
+    --shadow: 0 10px 28px rgba(0,0,0,0.35);
+    --radius: 12px;
+  }
+  [data-theme="light"] {
+    --bg: #f3f6fb;
+    --bg-elev: #ffffff;
+    --bg-card: #ffffff;
+    --bg-hover: #eef3fa;
+    --border: #d7e0ee;
+    --text: #0f172a;
+    --text-muted: #52637f;
+    --accent: #0284c7;
+    --accent-2: #d97706;
+    --fire: #dc2626;
+    --fire-soft: rgba(220,38,38,0.1);
+    --green: #059669;
+    --green-soft: rgba(5,150,105,0.12);
+    --purple: #7c3aed;
+    --shadow: 0 6px 20px rgba(15,23,42,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif; font-size: 14px; line-height: 1.48; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+
+  .wrap { max-width: 1440px; margin: 0 auto; padding: 14px 16px 48px; }
+  header.topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+  }
+  .topbar-inner { max-width: 1440px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+  .brand { display: flex; align-items: center; gap: 10px; min-width: 240px; }
+  .brand-badge {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #f59e0b);
+    color: #fff; font-weight: 800; font-size: 17px;
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .brand h1 { margin: 0; font-size: 15.5px; font-weight: 800; letter-spacing: 0.2px; }
+  .brand small { color: var(--text-muted); font-size: 11.5px; display: block; }
+
+  .mission-box { flex: 1; min-width: 240px; max-width: 420px; }
+  .mission-head { display: flex; justify-content: space-between; font-size: 11.5px; margin-bottom: 4px; color: var(--text-muted); }
+  .mission-head strong { color: var(--text); }
+  .mission-track { height: 9px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border); overflow: hidden; }
+  .mission-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--accent)); width: 0%; transition: width .35s ease; }
+
+  .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-left: auto; }
+  .sync-pill {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px;
+    border-radius: 99px; border: 1px solid var(--border); background: var(--bg-card);
+    font-size: 11.5px; color: var(--text-muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; flex-shrink: 0; }
+  .dot.live { background: var(--green); box-shadow: 0 0 8px var(--green); }
+  .dot.warn { background: var(--accent-2); }
+
+  .btn {
+    border: 1px solid var(--border); background: var(--bg-card); color: var(--text);
+    padding: 6px 11px; border-radius: 8px; cursor: pointer; font-weight: 600; font-size: 12.5px;
+    display: inline-flex; align-items: center; gap: 5px; transition: background .15s, border-color .15s;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+  .btn-primary { background: var(--accent); color: #06131f; border-color: var(--accent); }
+  .btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+  .btn-fire { background: var(--fire); color: #fff; border-color: var(--fire); }
+  .btn-green { background: var(--green); color: #052218; border-color: var(--green); }
+  .btn-sm { padding: 4px 8px; font-size: 11.5px; border-radius: 6px; }
+  .btn-star.active { color: #f59e0b; border-color: #f59e0b; background: rgba(245,158,11,0.12); }
+
+  /* Mode Switch */
+  .mode-bar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; margin: 14px 0 10px; padding: 10px 12px;
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .mode-switch { display: flex; flex-wrap: wrap; gap: 6px; }
+  .mode-btn {
+    padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text-muted); font-weight: 700; cursor: pointer; font-size: 13px;
+  }
+  .mode-btn.active-steel { background: linear-gradient(135deg, #0284c7, #0369a1); color: #fff; border-color: #38bdf8; }
+  .mode-btn.active-fire { background: linear-gradient(135deg, #dc2626, #b91c1c); color: #fff; border-color: #f87171; }
+  .mode-btn.active-all { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #fff; border-color: #a78bfa; }
+
+  .kpi-strip { display: flex; flex-wrap: wrap; gap: 8px; font-size: 12px; }
+  .kpi-pill { padding: 5px 10px; border-radius: 8px; background: var(--bg-card); border: 1px solid var(--border); }
+  .kpi-pill strong { color: var(--accent); margin-left: 4px; }
+
+  /* Tabs */
+  nav.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tab-btn {
+    padding: 8px 13px; border-radius: 9px; border: 1px solid var(--border);
+    background: var(--bg-elev); color: var(--text-muted); cursor: pointer; font-weight: 600; font-size: 12.5px;
+  }
+  .tab-btn.active { background: var(--bg-hover); color: var(--text); border-color: var(--accent); }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  /* Filters */
+  .filters-card {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 12px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 9px;
+  }
+  .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .filter-row input[type="text"], .filter-row select {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12.5px;
+  }
+  .filter-row input[type="text"] { flex: 1; min-width: 220px; }
+  .chip-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .chip-label { font-size: 11.5px; color: var(--text-muted); font-weight: 700; margin-right: 2px; }
+  .chip {
+    padding: 4px 9px; border-radius: 99px; border: 1px solid var(--border);
+    background: var(--bg-card); color: var(--text-muted); cursor: pointer; font-size: 11.5px; font-weight: 600;
+  }
+  .chip.active { background: var(--accent); color: #041320; border-color: var(--accent); }
+  .chip.fire-chip.active { background: var(--fire); color: #fff; border-color: var(--fire); }
+  .check-pill {
+    display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 600;
+    padding: 4px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); cursor: pointer;
+  }
+
+  /* Grid Cards */
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 12px; }
+  .card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 13px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow);
+  }
+  .card.is-auto { border-left: 4px solid var(--purple); }
+  .card.is-fire { border-top: 3px solid var(--fire); }
+  .card.is-steel { border-top: 3px solid var(--accent); }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+  .card-title { margin: 0; font-size: 14px; font-weight: 700; line-height: 1.35; }
+  .val-badge {
+    background: rgba(245,158,11,0.14); color: #fbbf24; border: 1px solid rgba(245,158,11,0.35);
+    padding: 3px 8px; border-radius: 7px; font-weight: 800; font-size: 12px; white-space: nowrap;
+  }
+  [data-theme="light"] .val-badge { color: #b45309; }
+  .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
+    border: 1px solid var(--border); background: var(--bg-elev); color: var(--text-muted);
+  }
+  .tag.auto { background: rgba(167,139,250,0.18); color: #c4b5fd; border-color: rgba(167,139,250,0.45); }
+  [data-theme="light"] .tag.auto { color: #6d28d9; }
+  .tag.mmr { background: var(--green-soft); color: var(--green); border-color: rgba(16,185,129,0.4); }
+  .tag.fire { background: var(--fire-soft); color: var(--fire); border-color: rgba(239,68,68,0.4); }
+  .tag.fit-direct { background: rgba(16,185,129,0.16); color: var(--green); border-color: rgba(16,185,129,0.4); }
+  .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 10px; font-size: 12px; background: var(--bg-elev); padding: 8px 9px; border-radius: 8px; border: 1px solid var(--border); }
+  .meta-grid div span { color: var(--text-muted); font-size: 10.5px; display: block; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
+  .card-text { font-size: 12px; color: var(--text); margin: 0; }
+  .card-muted { font-size: 11.5px; color: var(--text-muted); margin: 0; }
+  .card-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; border-top: 1px solid var(--border); }
+
+  /* Tables */
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); background: var(--bg-card); }
+  table { width: 100%; border-collapse: collapse; font-size: 12.2px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { background: var(--bg-elev); font-size: 11px; text-transform: uppercase; letter-spacing: 0.35px; color: var(--text-muted); position: sticky; top: 0; }
+  tr:hover td { background: var(--bg-hover); }
+
+  .section-box { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; }
+  .section-box h2 { margin: 0 0 8px; font-size: 15px; }
+  .section-box h3 { margin: 12px 0 8px; font-size: 13.5px; color: var(--accent); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .dir-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 10px; }
+  .dir-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 11px; display: flex; flex-direction: column; gap: 5px; }
+  .dir-card h4 { margin: 0; font-size: 13.5px; }
+
+  .kanban { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .kb-col { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 8px; min-height: 160px; }
+  .kb-col h4 { margin: 0 0 8px; font-size: 12px; display: flex; justify-content: space-between; color: var(--text-muted); }
+  .kb-item { background: var(--bg-elev); border: 1px solid var(--border); border-radius: 8px; padding: 8px; margin-bottom: 8px; font-size: 11.8px; }
+
+  .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 3px; }
+  .field label { font-size: 11px; color: var(--text-muted); font-weight: 700; }
+  .field input, .field select, .field textarea { background: var(--bg-card); border: 1px solid var(--border); border-radius: 7px; padding: 6px 8px; font-size: 12.5px; }
+  .field textarea { min-height: 110px; resize: vertical; }
+
+  /* Notice & Toast */
+  .callout {
+    padding: 9px 12px; border-radius: 9px; font-size: 12px;
+    border: 1px solid rgba(56,189,248,0.35); background: rgba(56,189,248,0.08); margin-bottom: 10px;
+  }
+  .callout.warn { border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.09); }
+  #toast {
+    position: fixed; right: 16px; bottom: 16px; z-index: 90;
+    background: #0f172a; color: #f8fafc; border: 1px solid var(--accent);
+    padding: 10px 14px; border-radius: 10px; box-shadow: var(--shadow);
+    font-size: 12.5px; max-width: 360px; display: none;
+  }
+
+  /* Modal */
+  .modal-back {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.65); z-index: 80;
+    display: none; align-items: center; justify-content: center; padding: 16px;
+  }
+  .modal-back.open { display: flex; }
+  .modal {
+    background: var(--bg-elev); border: 1px solid var(--border); border-radius: 14px;
+    max-width: 580px; width: 100%; max-height: 88vh; overflow-y: auto; padding: 16px; box-shadow: var(--shadow);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .modal-head h3 { margin: 0; font-size: 15px; }
+  .xray-link {
+    display: block; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--bg-card); margin-bottom: 8px; font-weight: 600; font-size: 12.5px;
+  }
+  .xray-link small { display: block; color: var(--text-muted); font-weight: 400; font-size: 11px; }
+
+  .checklist-item { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  code.inline { background: var(--bg-card); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; font-size: 11.5px; }
+  .muted { color: var(--text-muted); }
+  .small { font-size: 11.5px; }
+  @media (max-width: 720px) {
+    .cards-grid { grid-template-columns: 1fr; }
+    .meta-grid { grid-template-columns: 1fr; }
+    .top-actions { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">W</div>
+      <div>
+        <h1>Wootz Solutions — Tender Hub</h1>
+        <small id="subline">Steel, EPCM, Railway/Aviation &amp; Fire (₹1+) · Kurla, Mumbai</small>
+      </div>
+    </div>
+
+    <div class="mission-box" title="Auto-calculated from CRM leads marked PO Won">
+      <div class="mission-head">
+        <span><strong id="lblMission">₹1 → ₹1,000 Cr Mission</strong></span>
+        <span><strong id="missionText">₹0.00 Cr Won</strong> (<span id="missionPct">0.00%</span>)</span>
+      </div>
+      <div class="mission-track"><div class="mission-fill" id="missionFill"></div></div>
+    </div>
+
+    <div class="top-actions">
+      <span class="sync-pill" id="syncStatusPill">
+        <span class="dot warn" id="syncDot"></span>
+        <span id="syncStatusText">Snapshot: 22 Dec 2026</span>
+      </span>
+      <button class="btn btn-primary" id="btnSyncFeed" onclick="syncLiveFeed(true)">⟳ Sync Live Feed</button>
+      <button class="btn" id="btnLang" onclick="toggleLang()">EN / Hinglish</button>
+      <button class="btn" id="btnTheme" onclick="toggleTheme()">☀ / ☾</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- PRIMARY MODE SWITCH -->
+  <div class="mode-bar">
+    <div class="mode-switch">
+      <button class="mode-btn active-steel" id="modeSteel" onclick="setMode('steel')">Steel / TMT / Fabrication</button>
+      <button class="mode-btn" id="modeFire" onclick="setMode('fire')">Fire &amp; VESDA (₹1+)</button>
+      <button class="mode-btn" id="modeAll" onclick="setMode('all')">All Combined</button>
+    </div>
+    <div class="kpi-strip">
+      <span class="kpi-pill">Visible <strong id="kpiVisible">0</strong></span>
+      <span class="kpi-pill">Curated <strong id="kpiCurated">0</strong></span>
+      <span class="kpi-pill">Auto-Fetched <strong id="kpiAuto">0</strong></span>
+      <span class="kpi-pill">★ Shortlist <strong id="kpiShortlist">0</strong></span>
+      <span class="kpi-pill">CRM Leads <strong id="kpiCrm">0</strong></span>
+    </div>
+  </div>
+
+  <!-- NAVIGATION TABS -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="projects" onclick="openTab('projects')">Projects &amp; Awards</button>
+    <button class="tab-btn" data-tab="consultants" onclick="openTab('consultants')">Consultants &amp; EPC (13)</button>
+    <button class="tab-btn" data-tab="rail" onclick="openTab('rail')">Railway &amp; Aviation (11) + Miral</button>
+    <button class="tab-btn" data-tab="firebrands" onclick="openTab('firebrands')">Fire &amp; VESDA (12)</button>
+    <button class="tab-btn" data-tab="crm" onclick="openTab('crm')">CRM &amp; Pitch Studio</button>
+    <button class="tab-btn" data-tab="tools" onclick="openTab('tools')">Analytics, Calc &amp; Import</button>
+  </nav>
+
+  <!-- TAB 1: PROJECTS & AWARDS -->
+  <section id="tab-projects" class="panel active">
+    <div class="filters-card">
+      <div class="filter-row">
+        <input type="text" id="qSearch" placeholder="Search project, client, winner, consultant, location, tag..." oninput="renderProjects()" />
+        <select id="qRegion" onchange="renderProjects()">
+          <option value="ALL">All Regions</option>
+          <option value="Mumbai / West">Mumbai / West</option>
+          <option value="India">Pan-India</option>
+          <option value="Dangote & Africa">Dangote &amp; Africa</option>
+          <option value="Middle East / Gulf">Middle East / Gulf</option>
+        </select>
+        <select id="qFit" onchange="renderProjects()">
+          <option value="ALL">All Fit Levels</option>
+          <option value="Direct 100%">Direct 100%</option>
+          <option value="Very High">Very High</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+        </select>
+        <select id="qOrigin" onchange="renderProjects()">
+          <option value="ALL">Source: All</option>
+          <option value="curated">Curated Only</option>
+          <option value="auto">Auto-Fetched (GitHub)</option>
+          <option value="custom">My Added / Imported</option>
+        </select>
+        <select id="qSort" onchange="renderProjects()">
+          <option value="date_desc">Sort: Newest First</option>
+          <option value="val_desc">Sort: Value High → Low</option>
+          <option value="val_asc">Sort: Value Low → High (₹1+)</option>
+        </select>
+        <button class="btn" id="btnViewToggle" onclick="toggleViewMode()">☰ Table View</button>
+        <button class="btn btn-green" onclick="exportFilteredCsv()">⬇ Export Filtered CSV</button>
+        <button class="btn btn-sm" onclick="resetFilters()">Reset</button>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group" id="valBandChips">
+          <span class="chip-label">Value Band:</span>
+          <button class="chip active" data-val="ALL" onclick="setFilterChip('valBand','ALL',this)">All</button>
+          <button class="chip" data-val="UNDER10L" onclick="setFilterChip('valBand','UNDER10L',this)">Under ₹10L</button>
+          <button class="chip" data-val="10L_1CR" onclick="setFilterChip('valBand','10L_1CR',this)">₹10L–₹1Cr</button>
+          <button class="chip" data-val="1_50CR" onclick="setFilterChip('valBand','1_50CR',this)">₹1–₹50Cr</button>
+          <button class="chip" data-val="50CR_PLUS" onclick="setFilterChip('valBand','50CR_PLUS',this)">₹50Cr+</button>
+        </div>
+
+        <label class="check-pill"><input type="checkbox" id="chkMmr" onchange="renderProjects()" /> Mumbai / MMR</label>
+        <label class="check-pill"><input type="checkbox" id="chkShortlist" onchange="renderProjects()" /> ★ Shortlisted Only</label>
+        <label class="check-pill"><input type="checkbox" id="chkAutoOnly" onchange="renderProjects()" /> Auto-Fetched Only</label>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group" id="sectorChips">
+          <span class="chip-label">Buyer Sector:</span>
+          <button class="chip active" data-val="ALL" onclick="setFilterChip('sector','ALL',this)">All</button>
+          <button class="chip" data-val="Railway" onclick="setFilterChip('sector','Railway',this)">Railway</button>
+          <button class="chip" data-val="Aviation" onclick="setFilterChip('sector','Aviation',this)">Aviation</button>
+          <button class="chip" data-val="Refinery / EPCM" onclick="setFilterChip('sector','Refinery / EPCM',this)">Refinery / EPCM</button>
+          <button class="chip" data-val="Infra / Bridges / Roads" onclick="setFilterChip('sector','Infra / Bridges / Roads',this)">Infra / Bridges / Roads</button>
+          <button class="chip fire-chip" data-val="Fire & Safety" onclick="setFilterChip('sector','Fire & Safety',this)">Fire &amp; Safety</button>
+        </div>
+      </div>
+
+      <div class="filter-row">
+        <div class="chip-group" id="tagChips">
+          <span class="chip-label">Tags:</span>
+          <button class="chip active" data-val="ALL" onclick="setFilterChip('tag','ALL',this)">All</button>
+          <button class="chip" data-val="TMT" onclick="setFilterChip('tag','TMT',this)">TMT</button>
+          <button class="chip" data-val="Raw Steel" onclick="setFilterChip('tag','Raw Steel',this)">Raw Steel</button>
+          <button class="chip" data-val="Fabrication" onclick="setFilterChip('tag','Fabrication',this)">Fabrication</button>
+          <button class="chip" data-val="PEB/Cladding" onclick="setFilterChip('tag','PEB/Cladding',this)">PEB/Cladding</button>
+          <button class="chip fire-chip" data-val="VESDA" onclick="setFilterChip('tag','VESDA',this)">VESDA</button>
+          <button class="chip fire-chip" data-val="Fire Alarm" onclick="setFilterChip('tag','Fire Alarm',this)">Fire Alarm</button>
+          <button class="chip fire-chip" data-val="Sprinkler" onclick="setFilterChip('tag','Sprinkler',this)">Sprinkler</button>
+          <button class="chip fire-chip" data-val="Gas Suppression" onclick="setFilterChip('tag','Gas Suppression',this)">Gas Suppression</button>
+          <button class="chip" data-val="AMC" onclick="setFilterChip('tag','AMC',this)">AMC</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="projectsContainer"></div>
+  </section>
+
+  <!-- TAB 2: CONSULTANTS & EPC (13) -->
+  <section id="tab-consultants" class="panel">
+    <div class="section-box">
+      <h2>A. 8 PMC / EPCM Consultants (Official Enlistment &amp; Switchboards)</h2>
+      <p class="small muted">Verified official office desks &amp; portals only — zero invented personal mobile numbers. Use X-Ray search for live Purchase / Vendor Dev contacts.</p>
+      <div class="dir-grid" id="consultantsGrid"></div>
+    </div>
+    <div class="section-box">
+      <h2>B. 5 Major EPC &amp; Steel Buyers</h2>
+      <div class="dir-grid" id="epcBuyersGrid"></div>
+    </div>
+    <div class="section-box">
+      <h2>C. Open / Recent Consultant RFQs (Dec 2026 – Jan 2027)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Consultant</th><th>RFQ / Spec Ref</th><th>Scope</th><th>Due Date</th><th>Portal</th></tr></thead>
+          <tbody id="rfqsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: RAILWAY & AVIATION (11) + MIRAL -->
+  <section id="tab-rail" class="panel">
+    <div class="section-box">
+      <h2>Miral Infrastructure — Verified Contractor Profile (`miralinfra.in`)</h2>
+      <div class="callout warn">
+        <strong>Why it matters for Wootz Solutions:</strong> Outdated website (Lorem ipsum / rediffmail), but public procurement portals confirm a large active contractor — <strong>TenderKart: ₹704.4 Cr awarded (16 wins, Maharashtra 60.4% / ₹425.6 Cr)</strong>. Equipment list is concrete/earthwork-heavy (3 mobile batching plants, 1× 14T hydra crane, only 4 welding machines) → strong buyer for <strong>TMT bars</strong> &amp; <strong>fabricated FOB/ROB/station steel</strong>.
+      </div>
+      <div class="meta-grid" style="grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));">
+        <div><span>Firm &amp; Registrations</span>Est. 17 Oct 2007 · GJ GST: 24AAPFM0186N1ZT · MH GST: 27AAPFM0186N1ZN · Udyam: UDYAM-GJ-01-0066989 · AA Class (R&amp;B Gujarat)</div>
+        <div><span>Ahmedabad HQ &amp; Official Contact</span>3rd Floor, 314–319, Suvas Scala, Opp. Nikol Police Station, Nikol, Ahmedabad 382350 · 079-22892651 · 077788 45851 · miralinfra@rediffmail.com</div>
+        <div><span>Key Leadership (Named on /about/)</span>Bhadresh Lakhani (MD) · Kalpesh Sharma (Head of Tender) · Arvind Sharma (Head of Project) · Ketan Zalavadiya (Head of Business &amp; Ops) · Nilesh Patel (Account)</div>
+        <div><span>2026 Verified Railway Action</span>RITES Lakhanpur ₹193.61 Cr (AOC 30 Mar 2026) · IRCON Godhra ROB/RUB ₹29.13 Cr (L1) · DFCCIL MIRAL-SNCC JV ₹98.76 Cr (2023) · MRVC Carshed ₹187.49 Cr est.</div>
+      </div>
+      <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
+        <button class="btn btn-primary" onclick="filterBySearch('Miral')">View Linked Miral Tenders</button>
+        <button class="btn" onclick="openPitchFor('Miral Infrastructure','Railway Projects — TMT & FOB Steel','miral')">Draft Miral Railway Pitch</button>
+        <button class="btn" onclick="openXRay('Miral Infrastructure','India','Kalpesh Sharma Arvind Sharma')">Find Contacts (X-Ray)</button>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0;">11 Filtered Railway (10) &amp; Aviation (1) Organisations</h2>
+        <div class="chip-group">
+          <button class="chip active" onclick="renderRailOrgs('ALL', this)">All (11)</button>
+          <button class="chip" onclick="renderRailOrgs('Railway', this)">Railway (10)</button>
+          <button class="chip" onclick="renderRailOrgs('Aviation', this)">Aviation (1)</button>
+        </div>
+      </div>
+      <div class="dir-grid" id="railOrgsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 4: FIRE & VESDA (12) -->
+  <section id="tab-firebrands" class="panel">
+    <div class="section-box">
+      <h2>12 Fire Protection, Alarm, Sprinkler &amp; VESDA OEMs / Contractors</h2>
+      <p class="small muted">Track your Approved-Make / Partner status (persists locally in browser). Wootz play: MS fire-pipe &amp; fabricated bracket supply, sub-contracting/SI role on ₹1–₹50L tenders, and approved-make tracking.</p>
+      <div class="dir-grid" id="fireBrandsGrid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: CRM & PITCH STUDIO -->
+  <section id="tab-crm" class="panel">
+    <div class="two-col">
+      <div class="section-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <h2 style="margin:0;">CRM Pipeline (Drives ₹1 → ₹1,000 Cr Bar)</h2>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-sm" onclick="toggleCrmView()" id="btnCrmView">Kanban View</button>
+            <button class="btn btn-sm btn-primary" onclick="openLeadModal()">+ Add Lead</button>
+            <button class="btn btn-sm" onclick="exportCrmCsv()">⬇ Export CRM CSV</button>
+          </div>
+        </div>
+        <div id="crmContainer"></div>
+      </div>
+
+      <div class="section-box">
+        <h2>Pitch &amp; HQ Call Script Studio</h2>
+        <div class="form-grid" style="margin-bottom:8px;">
+          <div class="field">
+            <label>Pitch Track</label>
+            <select id="pitchTrack" onchange="buildPitch()">
+              <option value="steel">Steel / TMT / Fabrication</option>
+              <option value="fire">Fire &amp; VESDA (₹1+)</option>
+              <option value="miral">Miral Infra (Rail)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Language</label>
+            <select id="pitchLang" onchange="buildPitch()">
+              <option value="en">English (Business)</option>
+              <option value="hi">Hinglish (Warm Direct)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Target Company</label>
+            <input type="text" id="pitchCompany" value="Miral Infrastructure" oninput="buildPitch()" />
+          </div>
+          <div class="field">
+            <label>Project / Reference</label>
+            <input type="text" id="pitchProject" value="Active Railway / Industrial Scope" oninput="buildPitch()" />
+          </div>
+        </div>
+        <div class="chip-group" style="margin-bottom:8px;">
+          <button class="chip active" data-ch="email" onclick="setPitchChannel('email',this)">Cold Email</button>
+          <button class="chip" data-ch="linkedin" onclick="setPitchChannel('linkedin',this)">LinkedIn (≤300)</button>
+          <button class="chip" data-ch="whatsapp" onclick="setPitchChannel('whatsapp',this)">WhatsApp Intro</button>
+          <button class="chip" data-ch="call" onclick="setPitchChannel('call',this)">HQ Call Script</button>
+        </div>
+        <div class="field">
+          <textarea id="pitchOut" style="min-height:210px;"></textarea>
+          <small class="muted" id="pitchCount"></small>
+        </div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:8px;">
+          <button class="btn btn-primary" onclick="copyPitch()">Copy Text</button>
+          <button class="btn" onclick="openMailto()">Open Email App ↗</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 6: ANALYTICS, CALC, PORTALS & IMPORT -->
+  <section id="tab-tools" class="panel">
+    <div class="two-col">
+      <div class="section-box">
+        <h2>Analytics (Pure SVG — Live Feed + Curated)</h2>
+        <div id="chartsContainer"></div>
+      </div>
+
+      <div class="section-box">
+        <h2>Cash-Flow &amp; Payable Days Calculator</h2>
+        <div class="chip-group" style="margin-bottom:10px;">
+          <span class="chip-label">Presets:</span>
+          <button class="chip" onclick="setCalcDays(45)">45d</button>
+          <button class="chip" onclick="setCalcDays(60)">60d</button>
+          <button class="chip" onclick="setCalcDays(109)">109d</button>
+          <button class="chip" onclick="setCalcDays(148)">148d</button>
+          <button class="chip" onclick="setCalcDays(184)">184d</button>
+          <button class="chip" onclick="setCalcDays(240)">240d SP</button>
+        </div>
+        <div class="form-grid">
+          <div class="field"><label>Order Value (₹ Lakh)</label><input type="number" id="cVal" value="50" oninput="runCalc()" /></div>
+          <div class="field"><label>Credit / Payable Days</label><input type="number" id="cDays" value="90" oninput="runCalc()" /></div>
+          <div class="field"><label>Interest Rate (% p.a.)</label><input type="number" id="cRate" value="11" step="0.25" oninput="runCalc()" /></div>
+          <div class="field"><label>Gross Margin (%)</label><input type="number" id="cMargin" value="12" step="0.5" oninput="runCalc()" /></div>
+        </div>
+        <label class="check-pill" style="margin-top:8px;"><input type="checkbox" id="cTreds" onchange="runCalc()" /> Use TReDS Discounting (caps net cash lock at ~35 days @ ~9% p.a.)</label>
+        <div id="calcOut" class="meta-grid" style="margin-top:10px;"></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="section-box">
+        <h2>12-Point Vendor Onboarding Checklist (Steel + Fire)</h2>
+        <div id="checklistBox"></div>
+      </div>
+
+      <div class="section-box">
+        <h2>14 Official Tender Portals Directory</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Portal</th><th>Focus</th><th>Link</th></tr></thead>
+            <tbody id="portalsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h2>Add Custom Award (For GeM / CPPP / IREPS / Private POs)</h2>
+      <div class="form-grid">
+        <div class="field"><label>Project / Tender Title *</label><input id="fTitle" placeholder="e.g. Western Railway FOB Steel Fabrication" /></div>
+        <div class="field"><label>Mode</label><select id="fMode"><option value="steel">Steel / TMT / Fab</option><option value="fire">Fire &amp; VESDA (₹1+)</option></select></div>
+        <div class="field"><label>Awarding Client</label><input id="fClient" placeholder="e.g. WR / Not Disclosed in Filing" /></div>
+        <div class="field"><label>Winner (+ JV/Sub)</label><input id="fWinner" /></div>
+        <div class="field"><label>PMC / Consultant</label><input id="fCons" /></div>
+        <div class="field"><label>Value Text (e.g. ₹9.40 Lakh / ₹25 Cr)</label><input id="fValText" /></div>
+        <div class="field"><label>Value in ₹ Cr (number, e.g. 0.094)</label><input id="fValCr" type="number" step="0.0001" /></div>
+        <div class="field"><label>Region</label><select id="fRegion"><option>Mumbai / West</option><option>India</option><option>Dangote & Africa</option><option>Middle East / Gulf</option></select></div>
+        <div class="field"><label>Buyer Sector</label><select id="fSector"><option>Railway</option><option>Aviation</option><option>Refinery / EPCM</option><option>Infra / Bridges / Roads</option><option>Fire &amp; Safety</option></select></div>
+        <div class="field"><label>Location</label><input id="fLoc" placeholder="Mumbai / Vadodara / Lagos" /></div>
+        <div class="field"><label>Tags (comma separated)</label><input id="fTags" placeholder="TMT, Fabrication, VESDA" /></div>
+        <div class="field"><label>Source URL</label><input id="fUrl" placeholder="https://..." /></div>
+      </div>
+      <div class="form-grid" style="margin-top:8px;">
+        <div class="field"><label>Scope &amp; Exclusions</label><input id="fScope" /></div>
+        <div class="field"><label>Wootz Entry Angle</label><input id="fAngle" /></div>
+      </div>
+      <button class="btn btn-primary" style="margin-top:10px;" onclick="addCustomAward()">+ Save Award to Local Hub</button>
+    </div>
+
+    <div class="section-box">
+      <h2>Jan 2027+ Import / Export, Backup &amp; Google Sites Embed Guide</h2>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+        <button class="btn btn-green" onclick="exportAllJson()">⬇ Full JSON Backup</button>
+        <button class="btn" onclick="exportAllCsv()">⬇ Export All Projects CSV</button>
+        <label class="btn" style="cursor:pointer;">⬆ Import JSON / CSV <input type="file" id="importFile" accept=".json,.csv" style="display:none;" onchange="handleImport(event)" /></label>
+        <button class="btn" onclick="syncLiveFeed(true)">⟳ Re-Sync GitHub ./data.json</button>
+        <button class="btn btn-fire" onclick="clearAutoCache()">Reset Auto-Feed Cache</button>
+      </div>
+      <div class="callout">
+        <strong>GitHub Pages + Google Sites Auto-Update Setup:</strong>
+        Host <code class="inline">index.html</code>, <code class="inline">data.json</code>, <code class="inline">.nojekyll</code>, <code class="inline">scripts/fetch_tenders.py</code> and <code class="inline">.github/workflows/daily_tenders.yml</code> in a public GitHub repo (<code class="inline">wootz-tender-hub</code>). Enable <strong>Settings → Pages → Branch: main / (root)</strong>. In Google Sites, choose <strong>Insert → Embed → By URL</strong> and paste <code class="inline">https://YOUR-USERNAME.github.io/wootz-tender-hub/</code>. Every morning at 8:00 AM IST, GitHub updates <code class="inline">data.json</code> and both URLs show fresh awards automatically.<br/>
+        <span class="muted">Storage note: Open directly on your <code class="inline">github.io</code> URL for permanent CRM/Shortlist saves (some browsers sandbox <code class="inline">localStorage</code> inside Google Sites iframes). Download a monthly JSON Backup!</span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- X-RAY MODAL -->
+<div class="modal-back" id="xrayModal" onclick="if(event.target===this)closeModal('xrayModal')">
+  <div class="modal">
+    <div class="modal-head"><h3 id="xrayTitle">Find Purchase / Project Heads</h3><button class="btn btn-sm" onclick="closeModal('xrayModal')">✕</button></div>
+    <p class="small muted">Live Google &amp; LinkedIn X-Ray links (no fabricated personal numbers):</p>
+    <div id="xrayLinks"></div>
+  </div>
+</div>
+
+<!-- CRM LEAD MODAL -->
+<div class="modal-back" id="leadModal" onclick="if(event.target===this)closeModal('leadModal')">
+  <div class="modal">
+    <div class="modal-head"><h3 id="leadModalTitle">Add / Edit CRM Lead</h3><button class="btn btn-sm" onclick="closeModal('leadModal')">✕</button></div>
+    <input type="hidden" id="lId" />
+    <div class="form-grid">
+      <div class="field"><label>Company *</label><input id="lCompany" /></div>
+      <div class="field"><label>Project / Tender</label><input id="lProject" /></div>
+      <div class="field"><label>Stage</label><select id="lStage"><option>Identified</option><option>Contacted</option><option>RFQ / Quote</option><option>Follow-up</option><option>PO Won</option><option>Lost</option></select></div>
+      <div class="field"><label>Value (₹ Cr, e.g. 0.25 or 12.5)</label><input id="lValCr" type="number" step="0.0001" /></div>
+      <div class="field"><label>Buyer / Contact Name</label><input id="lContact" /></div>
+      <div class="field"><label>Verified Phone / Email</label><input id="lChannel" /></div>
+    </div>
+    <div class="field" style="margin-top:8px;"><label>Notes / Next Follow-up</label><textarea id="lNotes" style="min-height:80px;"></textarea></div>
+    <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:10px;">
+      <button class="btn" onclick="closeModal('leadModal')">Cancel</button>
+      <button class="btn btn-primary" onclick="saveLead()">Save Lead</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+// =========================================================================
+// SAFE STORAGE WRAPPER (handles sandboxed Google Sites iframes gracefully)
+// =========================================================================
+const MEM_STORE = {};
+function lsGet(k, fallback) {
+  try {
+    const raw = window.localStorage.getItem(k);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch (e) {
+    return (k in MEM_STORE) ? MEM_STORE[k] : fallback;
+  }
+}
+function lsSet(k, v) {
+  MEM_STORE[k] = v;
+  try { window.localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+}
+
+// =========================================================================
+// CURATED SEED DATA (22 Dec 2026 — Strictly verified from chat & searches)
+// =========================================================================
+const CURATED_PROJECTS = [
+  {
+    id: "cur-rites-miral-1", date: "2026-03-30", mode: "steel",
+    title: "MCL Lakhanpur Phase-II Rail Siding, Bridges & P-Way Works",
+    client: "RITES Limited", winner: "Miral Infrastructure", consultant: "RITES Ltd.",
+    region: "India", buyerSector: "Railway", mmrPriority: false, location: "Jharsuguda, Odisha",
+    valueText: "₹193.61 Cr", valueCr: 193.61, valueKnown: true, timeline: "540 days",
+    stage: "AOC Awarded (30 Mar 2026)", steelFit: "Direct 100%",
+    supplyTags: ["TMT", "Raw Steel", "Fabrication"],
+    scope: "Ref RITES/BBS/Lakhanpur2/OT07/2025: rail siding, major/minor bridges, retaining wall, P-Way & buildings (vs ₹255.00 Cr est., -24.08%).",
+    exclusions: "Verify P-Way free-issue rail vs contractor-supplied TMT & structural steel in RITES BOQ.",
+    wootzAngle: "Pitch Kalpesh Sharma (Tender) & Arvind Sharma (Project) for TMT bars and bridge/building structural steel supply.",
+    sourceUrl: "https://www.rites.com/"
+  },
+  {
+    id: "cur-ircon-miral-2", date: "2026-04-15", mode: "steel",
+    title: "Balance Works of RUB/LHS (LC-05) & ROB (LC-32) — Godhra–Limkheda",
+    client: "IRCON International Limited", winner: "Miral Infrastructure (L1)", consultant: "IRCON",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: false, location: "Godhra, Gujarat",
+    valueText: "₹29.13 Cr", valueCr: 29.13, valueKnown: true, timeline: "Apr 2026 L1 snapshot",
+    stage: "L1 Declared", steelFit: "Very High",
+    supplyTags: ["TMT", "Raw Steel", "Fabrication"],
+    scope: "Ref IRCON/3021/ROB-GUJ/2026/01: Balance civil/structure work of RUB/LHS & ROB between Godhra–Kansudhi and Piplod–Limkheda.",
+    exclusions: "Confirm LOA award date and girder steel fabrication split.",
+    wootzAngle: "ROB steel girders, expansion bearings, and TMT reinforcement supply from West India hub.",
+    sourceUrl: "https://www.ircon.org/"
+  },
+  {
+    id: "cur-mrvc-carshed-3", date: "2026-08-15", mode: "steel",
+    title: "MRVC MUTP-3A Western Railway Carshed (Financial Bid Stage)",
+    client: "Mumbai Railway Vikas Corporation (MRVC)", winner: "Bidders incl. Miral (Fin Bid Admitted)", consultant: "MRVC",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: true, location: "Mumbai / MMR",
+    valueText: "₹187.49 Cr (est.)", valueCr: 187.49, valueKnown: true, timeline: "Aug 2026 fin bid",
+    stage: "Financial Bid", steelFit: "Direct 100%",
+    supplyTags: ["PEB/Cladding", "Fabrication", "TMT", "Sprinkler"],
+    scope: "Ref 2026_MRVC_900831_1: Carshed works including PEB sheds, structural steel, firefighting & EOT cranes.",
+    exclusions: "Confirm final L1 winner once LOA is published.",
+    wootzAngle: "MMR prime steel + PEB shed + firefighting pipe & bracket opportunity.",
+    sourceUrl: "https://mrvc.indianrailways.gov.in/"
+  },
+  {
+    id: "cur-mrvc-vasai-4", date: "2026-11-18", mode: "steel",
+    title: "MRVC/W/231 Vasai–Virar Station Improvement Works",
+    client: "Mumbai Railway Vikas Corporation (MRVC)", winner: "Dineshchandra R. Agrawal (L1)", consultant: "MRVC",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: true, location: "Vasai–Virar, MMR",
+    valueText: "₹113.57 Cr (L1)", valueCr: 113.57, valueKnown: true, timeline: "Nov 2026",
+    stage: "L1 Declared", steelFit: "Very High",
+    supplyTags: ["Fabrication", "TMT", "Raw Steel"],
+    scope: "Station improvements (est. ₹151.9 Cr; Miral ranked L7 at ₹144.34 Cr). FOBs, decks & station structures.",
+    exclusions: "Check final LOA status & electrical package split.",
+    wootzAngle: "Target L1 winner (DRA Infracon) for local MMR fabricated FOB steel & TMT supply.",
+    sourceUrl: "https://mrvc.indianrailways.gov.in/"
+  },
+  {
+    id: "cur-dfccil-miral-5", date: "2023-03-15", mode: "steel",
+    title: "DFCCIL Panoli–New Sanjali & Gothangam Connectivity",
+    client: "DFCCIL (CGM-Vadodara)", winner: "M/s MIRAL-SNCC JV", consultant: "DFCCIL",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: false, location: "Panoli / Vadodara, GJ",
+    valueText: "₹98.76 Cr", valueCr: 98.76, valueKnown: true, timeline: "LOA 15 Mar 2023 (Ongoing/Legacy)",
+    stage: "LOA Awarded", steelFit: "High",
+    supplyTags: ["TMT", "Raw Steel", "Fabrication"],
+    scope: "Ref BRC-EN-PAO-SANJ-GTXLIN125: DFCCIL rail connectivity works under CGM Vadodara.",
+    exclusions: "Historical LOA — check site closeout / follow-on maintenance needs.",
+    wootzAngle: "Credential proof for Miral JV procurement relationship.",
+    sourceUrl: "https://dfccil.com/"
+  },
+  {
+    id: "cur-iprcl-lothal-6", date: "2026-12-10", mode: "steel",
+    title: "IPRCL Lothal Phase 1A Plot C (+ ₹35.7 Cr Prior IPRCL Awards)",
+    client: "Indian Port Rail & Ropeway Corp (IPRCL)", winner: "Miral Infrastructure (Bidder)", consultant: "IPRCL",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: false, location: "Lothal, Gujarat",
+    valueText: "₹1.73 Cr (bid)", valueCr: 1.73, valueKnown: true, timeline: "Tech bid open (Dec 2026)",
+    stage: "Open / Recent Tender", steelFit: "High",
+    supplyTags: ["TMT", "Fabrication"],
+    scope: "Active Dec 2026 technical bid at Lothal; TenderKart records ₹35.7 Cr previously awarded by IPRCL to Miral.",
+    exclusions: "Final financial award pending.",
+    wootzAngle: "Small-to-mid steel/fabrication sub-package entry point with IPRCL/Miral.",
+    sourceUrl: "https://www.iprcl.in/"
+  },
+  {
+    id: "cur-nwr-jodhpur-7", date: "2026-09-16", mode: "steel",
+    title: "NWR Jodhpur Station Redevelopment Balance Works (EPC-II)",
+    client: "North Western Railway (NWR)", winner: "Not Disclosed in Filing", consultant: "NWR HQ Jaipur",
+    region: "India", buyerSector: "Railway", mmrPriority: false, location: "Jodhpur, Rajasthan",
+    valueText: "₹469.20 Cr (est.)", valueCr: 469.20, valueKnown: true, timeline: "Closed 16 Sep 2026 (120d validity)",
+    stage: "Tender Closed / Eval", steelFit: "Direct 100%",
+    supplyTags: ["Raw Steel", "Fabrication", "TMT", "PEB/Cladding"],
+    scope: "Ref NWR/SC/JU/26-27/EPC-II/01: Station redevelopment balance works, S&T + electrical + civil single EPC.",
+    exclusions: "Volume II schedules govern payment terms/LD/mobilisation advance; awardee pending verification on IREPS.",
+    wootzAngle: "Track IREPS winner announcement; huge roof truss, PEB, and TMT requirement.",
+    sourceUrl: "https://www.ireps.gov.in/"
+  },
+  {
+    id: "cur-nwr-bridges-8", date: "2026-10-15", mode: "steel",
+    title: "NWR 12 Mega/Major Bridges incl. 45m+ Open-Web Steel Girders",
+    client: "North Western Railway (NWR)", winner: "Not Disclosed in Filing", consultant: "NWR Construction",
+    region: "India", buyerSector: "Railway", mmrPriority: false, location: "Abu Road Zone, RJ",
+    valueText: "₹322.79 Cr (est.)", valueCr: 322.79, valueKnown: true, timeline: "Oct 2026 tender",
+    stage: "Open / Recent Tender", steelFit: "Direct 100%",
+    supplyTags: ["Raw Steel", "Fabrication", "TMT"],
+    scope: "Ref NWR-SC-EPC-ABR-NL-T-31: 12 mega/major bridges requiring 45m+ open-web steel superstructure.",
+    exclusions: "Check RDSO approved fabricator requirements in tender docs.",
+    wootzAngle: "Direct heavy structural steel & raw plates supply to RDSO girder fabricator / EPC winner.",
+    sourceUrl: "https://www.ireps.gov.in/"
+  },
+  {
+    id: "cur-mridc-girder-9", date: "2026-09-20", mode: "steel",
+    title: "MRIDC / MahaRail Composite Steel Girder EoI (Supply & Launching)",
+    client: "MRIDC / MahaRail", winner: "EoI Shortlist", consultant: "MahaRail",
+    region: "Mumbai / West", buyerSector: "Railway", mmrPriority: true, location: "Mumbai / Maharashtra",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "Sep 2026 EoI",
+    stage: "EoI / Enlistment", steelFit: "Direct 100%",
+    supplyTags: ["Raw Steel", "Fabrication"],
+    scope: "Ref MRIDC/EoI/STEEL GIRDER/2026/21: Composite steel girder supply, fabrication, assembly & launching.",
+    exclusions: "Confirm active tender extensions on maharail.com.",
+    wootzAngle: "Direct Maharashtra girder fabrication & raw structural steel tie-up.",
+    sourceUrl: "https://www.maharail.com/active-tenders.php"
+  },
+  {
+    id: "cur-aai-watch-10", date: "2026-12-09", mode: "steel",
+    title: "AAI Aviation Sector Watch — Hirasar Cargo & Airport Terminal EPC",
+    client: "Airports Authority of India (AAI)", winner: "Active Watch Slot", consultant: "AAI",
+    region: "Mumbai / West", buyerSector: "Aviation", mmrPriority: false, location: "Hirasar (GJ) / Pan-India",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "Dec 2026 watch",
+    stage: "Open / Recent Tender", steelFit: "High",
+    supplyTags: ["PEB/Cladding", "Fabrication", "Fire Alarm"],
+    scope: "Dedicated AAI watch slot (e.g. Domestic Air Cargo Terminal O&M notice at Hirasar, 9 Dec 2026) + upcoming terminal steel/fire EPCs.",
+    exclusions: "Daily GitHub automation sweeps AAI EPC awards & terminal steel tenders automatically.",
+    wootzAngle: "Target AAI terminal steel roofing, canopy PEB, and fire detection sub-contracts.",
+    sourceUrl: "https://www.aai.aero/en/tender/tender-search"
+  },
+  {
+    id: "cur-eil-dangote-ng", date: "2026-01-20", mode: "steel",
+    title: "Dangote Refinery Expansion — Nigeria (1.4M bpd PMC/EPCM)",
+    client: "Dangote Petroleum Refinery", winner: "Engineers India Ltd (EIL)", consultant: "EIL",
+    region: "Dangote & Africa", buyerSector: "Refinery / EPCM", mmrPriority: false, location: "Lagos, Nigeria",
+    valueText: "$350M+ (~₹2,950+ Cr)", valueCr: 2950, valueKnown: true, timeline: "Jan 2026 award",
+    stage: "Awarded", steelFit: "Very High",
+    supplyTags: ["Raw Steel", "Fabrication", "PEB/Cladding"],
+    scope: "PMC/EPCM engineering contract for Dangote refinery expansion in Nigeria.",
+    exclusions: "International shipping/LC/export rules apply; verify Indian vendor shortlist with EIL PDD.",
+    wootzAngle: "Get enlisted on EIL e-Vendor portal (`osems`) to bid on Dangote export steel packages.",
+    sourceUrl: "https://enlist.eil.co.in/osems/Home"
+  },
+  {
+    id: "cur-eil-dangote-ke", date: "2026-09-10", mode: "steel",
+    title: "Dangote Refinery Project — Kenya (700k bpd PMC/EPCM)",
+    client: "Dangote Group", winner: "Engineers India Ltd (EIL)", consultant: "EIL",
+    region: "Dangote & Africa", buyerSector: "Refinery / EPCM", mmrPriority: false, location: "Kenya",
+    valueText: "$450M+ (~₹3,800+ Cr)", valueCr: 3800, valueKnown: true, timeline: "Sep 2026 award",
+    stage: "Awarded", steelFit: "Very High",
+    supplyTags: ["Raw Steel", "Fabrication"],
+    scope: "PMC/EPCM consultancy role for greenfield 700k bpd East Africa refinery.",
+    exclusions: "Long-lead phased procurement; verify EIL approved vendor requirements.",
+    wootzAngle: "Early-stage vendor enlistment advantage with EIL procurement team.",
+    sourceUrl: "https://enlist.eil.co.in/osems/Home"
+  },
+  {
+    id: "cur-ten-hpcl-mum", date: "2026-10-12", mode: "steel",
+    title: "HPCL Mumbai Refinery Modernization Project",
+    client: "HPCL", winner: "Technip Energies India", consultant: "Technip Energies",
+    region: "Mumbai / West", buyerSector: "Refinery / EPCM", mmrPriority: true, location: "Chembur, Mumbai",
+    valueText: "€250M–€500M", valueCr: 2250, valueKnown: false, timeline: "Oct 2026 award",
+    stage: "Awarded", steelFit: "Direct 100%",
+    supplyTags: ["Raw Steel", "Fabrication", "PEB/Cladding"],
+    scope: "Major modernization EPC/EPCM contract at HPCL Mumbai Refinery.",
+    exclusions: "Confirm piping/structure subcontract split via Technip Ghansoli vendor desk.",
+    wootzAngle: "Top Mumbai-local target (Chembur site / Technip Ghansoli office near Kurla!).",
+    sourceUrl: "https://www.ten.com/en/contact"
+  },
+  {
+    id: "cur-mecon-sail", date: "2026-07-13", mode: "steel",
+    title: "SAIL Bhilai 10.2 MTPA Expansion — EPCM Services",
+    client: "SAIL (Bhilai Steel Plant)", winner: "MECON Limited", consultant: "MECON",
+    region: "India", buyerSector: "Refinery / EPCM", mmrPriority: false, location: "Bhilai, Chhattisgarh",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "13 Jul 2026",
+    stage: "Awarded", steelFit: "Very High",
+    supplyTags: ["Raw Steel", "Fabrication", "PEB/Cladding"],
+    scope: "EPCM consultancy award for SAIL Bhilai capacity expansion to 10.2 MTPA.",
+    exclusions: "EPCM fees only; downstream construction/steel packages tendered separately.",
+    wootzAngle: "Register on MECON CVD portal; follow upcoming heavy structural packages.",
+    sourceUrl: "http://orclsvr.meconinfo.co.in/ords/f?p=103"
+  },
+  {
+    id: "cur-toyo-bpcl-gnfc", date: "2026-01-22", mode: "steel",
+    title: "BPCL Kochi PP Unit & GNFC Bharuch AN-II EPCC",
+    client: "BPCL / GNFC", winner: "Toyo Engineering India", consultant: "Toyo-India",
+    region: "Mumbai / West", buyerSector: "Refinery / EPCM", mmrPriority: true, location: "Bharuch (GJ) / Kochi (KL)",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "Jan 2026 (ongoing)",
+    stage: "Awarded", steelFit: "Very High",
+    supplyTags: ["Raw Steel", "Fabrication"],
+    scope: "EPCC awards for BPCL Kochi polypropylene unit and GNFC Bharuch ammonium nitrate-II (+ M11 SAF FEED, Aug 2026).",
+    exclusions: "Exact contract values undisclosed in public announcement.",
+    wootzAngle: "Pitch Toyo-India HQ (Kanjurmarg W — right next to Kurla!) for structural steel/pipe racks.",
+    sourceUrl: "https://www.toyo-eng.com/in/en/vendors/vendor_registration/"
+  },
+  {
+    id: "cur-biginfo-tata", date: "2026-11-04", mode: "steel",
+    title: "Tata Projects — Greenfield Facility Order, Sambhajinagar",
+    client: "Not Disclosed in Filing", winner: "Tata Projects", consultant: "Tata Projects",
+    region: "Mumbai / West", buyerSector: "Infra / Bridges / Roads", mmrPriority: false, location: "Chhatrapati Sambhajinagar, MH",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "Nov 2026",
+    stage: "Reported Award", steelFit: "High",
+    supplyTags: ["TMT", "PEB/Cladding", "Fabrication"],
+    scope: "Public news report (BigInfo, 4 Nov 2026): greenfield industrial facility order in Maharashtra.",
+    exclusions: "Client and exact value not disclosed in public snippet.",
+    wootzAngle: "Approach Tata Projects procurement for MH TMT & PEB fabrication sub-packages.",
+    sourceUrl: "https://www.tataprojects.com/"
+  },
+  {
+    id: "cur-biginfo-lt-grse", date: "2026-12-02", mode: "steel",
+    title: "L&T — Large GRSE / Hydrocarbon Offshore Orders (2026)",
+    client: "GRSE / ONGC / Petronet", winner: "Larsen & Toubro (L&T)", consultant: "In-House / PMC",
+    region: "Mumbai / West", buyerSector: "Refinery / EPCM", mmrPriority: true, location: "West Coast / Mumbai / GJ",
+    valueText: "₹15,000 Cr (reported)", valueCr: 15000, valueKnown: true, timeline: "Aug–Dec 2026",
+    stage: "Reported Award", steelFit: "Very High",
+    supplyTags: ["Raw Steel", "Fabrication"],
+    scope: "BigInfo 2026 reports include L&T Hydrocarbon ₹15,000 Cr band order (Aug 2026) & ONGC west coast packages (Sep 2026); verify exact contract classifications on NSE/BSE.",
+    exclusions: "Large umbrella order bands — verify individual subcontract RFQs.",
+    wootzAngle: "Sub-fabricator / secondary structural & support steel vendor enlistment.",
+    sourceUrl: "https://www.larsentoubro.com/"
+  },
+  {
+    id: "cur-biginfo-rvnl-1978", date: "2026-02-27", mode: "steel",
+    title: "RVNL Orders Batch Worth ₹1,978 Cr (Reported 2026)",
+    client: "Indian Railways / PSUs", winner: "Rail Vikas Nigam Ltd (RVNL)", consultant: "RVNL",
+    region: "India", buyerSector: "Railway", mmrPriority: false, location: "Pan-India / CG",
+    valueText: "₹1,978 Cr", valueCr: 1978, valueKnown: true, timeline: "Feb 2026",
+    stage: "Reported Award", steelFit: "High",
+    supplyTags: ["TMT", "Raw Steel", "Fabrication"],
+    scope: "Reported RVNL order wins totaling ₹1,978 Cr (BigInfo, 27 Feb 2026).",
+    exclusions: "Check individual project package splits via BSE filings.",
+    wootzAngle: "Follow RVNL sub-contractor awards for TMT and bridge/mast steel.",
+    sourceUrl: "https://rvnl.org/"
+  },
+  {
+    id: "cur-gulf-slot", date: "2026-12-22", mode: "steel",
+    title: "Middle East / Gulf Watch Slot — UAE, Saudi, Qatar, Oman EPCs",
+    client: "GCC EPC / Utilities", winner: "Indian EPC Winners (Auto-Feed)", consultant: "Live GitHub Sweep",
+    region: "Middle East / Gulf", buyerSector: "Refinery / EPCM", mmrPriority: false, location: "UAE / Saudi / Qatar / Oman",
+    valueText: "Refer Source", valueCr: 0, valueKnown: false, timeline: "Ongoing daily sweep",
+    stage: "Watch Slot", steelFit: "Medium",
+    supplyTags: ["Raw Steel", "Fabrication"],
+    scope: "Dedicated placeholder slot for Indian EPC winners (L&T, KEC, Kalpataru, Afcons, EIL, Tata Projects) in GCC — auto-populated daily once GitHub Actions runs.",
+    exclusions: "Click Sync Live Feed after deploying GitHub repo to load daily GCC items.",
+    wootzAngle: "Export fabrication & sub-supply partnerships with Mumbai-headquartered EPCs.",
+    sourceUrl: "https://www.nseindia.com/companies-listing/corporate-filings-announcements"
+  },
+  // ===================== FIRE & VESDA (₹1+ — NO MINIMUM CUTOFF) =====================
+  {
+    id: "fire-msetcl-airoli", date: "2026-09-26", mode: "fire",
+    title: "MSETCL MSLDC Airoli — Fire Alarm, Gas Suppression & VESDA AMC",
+    client: "MSETCL (MSLDC Airoli)", winner: "Verify Archive Awardee", consultant: "MSETCL",
+    region: "Mumbai / West", buyerSector: "Fire & Safety", mmrPriority: true, location: "Airoli, Navi Mumbai",
+    valueText: "₹19.66 Lakh", valueCr: 0.1966, valueKnown: true, timeline: "Sep 2026 tender",
+    stage: "Archive Verify", steelFit: "Direct 100%",
+    supplyTags: ["VESDA", "Fire Alarm", "Gas Suppression", "AMC"],
+    scope: "Ref CELDK/Maint/FM-42/2026-27: Comprehensive AMC for Fire Alarm, Gas Suppression & VESDA at MSLDC Airoli.",
+    exclusions: "Check Mahatenders archive for awarded L1 contractor name.",
+    wootzAngle: "Exact Navi Mumbai VESDA + gas suppression benchmark (near Kurla).",
+    sourceUrl: "https://mahatenders.gov.in/"
+  },
+  {
+    id: "fire-it-bkc", date: "2026-12-19", mode: "fire",
+    title: "Income Tax Dept BKC — Fire Fighting & Fire Alarm Repair (56 Quarters)",
+    client: "Income Tax Dept / CPWD", winner: "Not Disclosed (Closed 19 Dec)", consultant: "Dept Engg",
+    region: "Mumbai / West", buyerSector: "Fire & Safety", mmrPriority: true, location: "BKC, Mumbai",
+    valueText: "₹47.54 Lakh", valueCr: 0.4754, valueKnown: true, timeline: "Closed 19 Dec 2026",
+    stage: "Tender Closed / Eval", steelFit: "Direct 100%",
+    supplyTags: ["Fire Alarm", "Sprinkler", "AMC"],
+    scope: "Repair/replacement of fire fighting & fire alarm systems across 56 quarters at BKC.",
+    exclusions: "Verify final AOC awardee on CPPP/eProcure.",
+    wootzAngle: "BKC Mumbai local supply/sub-contract play right next to Kurla.",
+    sourceUrl: "https://eprocure.gov.in/"
+  },
+  {
+    id: "fire-nitin-dc", date: "2026-12-16", mode: "fire",
+    title: "Nitin Fire — Navi Mumbai Hyperscale Data Centre & Clean-Agent POs",
+    client: "Not Disclosed in Filing", winner: "Nitin Fire Protection Industries", consultant: "Direct / SI",
+    region: "Mumbai / West", buyerSector: "Fire & Safety", mmrPriority: true, location: "Navi Mumbai, MMR",
+    valueText: "Not Disclosed", valueCr: 0, valueKnown: false, timeline: "BSE Reg 30 (Sep & 16 Dec 2026)",
+    stage: "Awarded (BSE Filing)", steelFit: "Direct 100%",
+    supplyTags: ["Gas Suppression", "VESDA", "Sprinkler", "AMC"],
+    scope: "BSE Reg 30 disclosures: upcoming hyperscale Data Centre fire protection works PO + clean-agent cylinder hydrotesting.",
+    exclusions: "Client identity and exact PO value not disclosed in public filing snippet.",
+    wootzAngle: "Vidyavihar (W) office is right beside Kurla — walk-in / call +91-22-4045 7000 for MS fire-pipe & rack/bracket supply!",
+    sourceUrl: "https://www.bseindia.com/"
+  },
+  {
+    id: "fire-daworks-27k", date: "2026-11-17", mode: "fire",
+    title: "Smoke / Fire Detection Testing Equipment Supply (₹27.73 K AOC)",
+    client: "Public Sector Buyer (GJ)", winner: "M/s D A Works", consultant: "GeM / Portal",
+    region: "Mumbai / West", buyerSector: "Fire & Safety", mmrPriority: false, location: "Bhavnagar, Gujarat",
+    valueText: "₹27.73 K", valueCr: 0.002773, valueKnown: true, timeline: "AOC 17 Nov 2026",
+    stage: "AOC Awarded", steelFit: "High",
+    supplyTags: ["Fire Alarm"],
+    scope: "Small-ticket smoke/fire detection testing equipment order (proves ₹1+ public AOC tracking works).",
+    exclusions: "Single testing kit lot.",
+    wootzAngle: "Quick-turnaround GeM/PSU entry order to build fire past-performance credentials.",
+    sourceUrl: "https://gem.gov.in/"
+  },
+  {
+    id: "fire-ns-498l", date: "2026-11-13", mode: "fire",
+    title: "Aspirating Fire / Smoke Detection Spares for Train 18 (Vande Bharat)",
+    client: "Indian Railways", winner: "M/s N and S Solutions Pvt Ltd", consultant: "IREPS",
+    region: "India", buyerSector: "Railway", mmrPriority: false, location: "Tiruchirappalli, TN",
+    valueText: "₹4.98 Lakh", valueCr: 0.0498, valueKnown: true, timeline: "AOC 13 Nov 2026",
+    stage: "AOC Awarded", steelFit: "Very High",
+    supplyTags: ["VESDA", "Fire Alarm"],
+    scope: "Aspirating fire/smoke detection spares for Train 18 rolling stock.",
+    exclusions: "OEM-make compatibility required.",
+    wootzAngle: "High-margin Railway + VESDA crossover niche.",
+    sourceUrl: "https://www.ireps.gov.in/"
+  },
+  {
+    id: "fire-bharat-940l", date: "2026-11-14", mode: "fire",
+    title: "24 ED Allahabad — Smoke & Flame Detector Maintenance",
+    client: "24 ED (Defence)", winner: "Bharat Trading Company", consultant: "CPPP / Defence",
+    region: "India", buyerSector: "Fire & Safety", mmrPriority: false, location: "Prayagraj (Allahabad), UP",
+    valueText: "₹9.40 Lakh", valueCr: 0.0940, valueKnown: true, timeline: "AOC 14 Nov 2026",
+    stage: "AOC Awarded", steelFit: "High",
+    supplyTags: ["Fire Alarm", "AMC"],
+    scope: "Maintenance of smoke & flame detectors at 24 ED depot.",
+    exclusions: "Check approved OEM spares.",
+    wootzAngle: "Template for ₹5–₹10L recurring defence fire-detector AMC bids.",
+    sourceUrl: "https://eprocure.gov.in/"
+  },
+  {
+    id: "fire-def-hp-vesda", date: "2026-12-20", mode: "fire",
+    title: "Defence HP — VESDA Early Smoke Detection System (Open Tender)",
+    client: "Defence / MES (HP)", winner: "Open for Bidding", consultant: "CPPP",
+    region: "India", buyerSector: "Fire & Safety", mmrPriority: false, location: "Himachal Pradesh",
+    valueText: "₹41.50 Lakh", valueCr: 0.4150, valueKnown: true, timeline: "Due 09 Jan 2027",
+    stage: "Open / Recent Tender", steelFit: "Direct 100%",
+    supplyTags: ["VESDA", "Fire Alarm"],
+    scope: "Supply & installation of VESDA aspirating smoke detection system.",
+    exclusions: "Verify EMD, approved make (Xtralis/Honeywell/Siemens) & class eligibility on CPPP.",
+    wootzAngle: "Live open target — partner with authorised SI if bidding directly.",
+    sourceUrl: "https://eprocure.gov.in/"
+  },
+  {
+    id: "fire-gem-ka-alarm", date: "2026-12-18", mode: "fire",
+    title: "GeM / Defence Karnataka — Addressable Fire Alarm System",
+    client: "Defence Karnataka", winner: "Open for Bidding", consultant: "GeM",
+    region: "India", buyerSector: "Fire & Safety", mmrPriority: false, location: "Karnataka",
+    valueText: "₹58.00 Lakh", valueCr: 0.5800, valueKnown: true, timeline: "Due 31 Dec 2026",
+    stage: "Open / Recent Tender", steelFit: "Direct 100%",
+    supplyTags: ["Fire Alarm"],
+    scope: "Addressable fire alarm system tender on GeM/Defence.",
+    exclusions: "Short deadline (31 Dec 2026) — verify specs immediately.",
+    wootzAngle: "OEM dealer tie-up (Honeywell NOTIFIER / Ravel / Siemens) bid opportunity.",
+    sourceUrl: "https://gem.gov.in/"
+  },
+  {
+    id: "fire-ge-chiloda", date: "2026-12-21", mode: "fire",
+    title: "GE (AF) Chiloda — Fire Alarm & Sprinkler System",
+    client: "MES / GE (AF) Chiloda", winner: "Open for Bidding", consultant: "MES",
+    region: "Mumbai / West", buyerSector: "Fire & Safety", mmrPriority: false, location: "Gandhinagar, Gujarat",
+    valueText: "₹28.44 Lakh", valueCr: 0.2844, valueKnown: true, timeline: "Due 08 Jan 2027",
+    stage: "Open / Recent Tender", steelFit: "Direct 100%",
+    supplyTags: ["Fire Alarm", "Sprinkler"],
+    scope: "Fire alarm + sprinkler works at Air Force Station Chiloda, Gandhinagar.",
+    exclusions: "MES enlistment / JV eligibility criteria apply.",
+    wootzAngle: "West India fire pipe + supports + addressable alarm combo.",
+    sourceUrl: "https://defproc.gov.in/"
+  }
+];
+
+const CONSULTANTS = [
+  { name: "Engineers India Ltd (EIL)", loc: "New Delhi HQ", phone: "+91-11-2676-2849 / 2776", email: "pdd@eil.co.in", portal: "https://enlist.eil.co.in/osems/Home", note: "Dangote Nigeria & Kenya PMC/EPCM; 4 live LNG/Refinery RFQs." },
+  { name: "MECON Limited", loc: "Ranchi HQ · Vashi, Navi Mumbai", phone: "+91-651-2483625 · Vashi: +91-22-2781 2155-58", email: "cvdcranchi@meconlimited.co.in", portal: "http://orclsvr.meconinfo.co.in/ords/f?p=103", note: "SAIL Bhilai 10.2 MTPA EPCM; heavy structural steel packages." },
+  { name: "Technip Energies India", loc: "Ghansoli, Navi Mumbai (Aurum Qparq)", phone: "Verify on portal", email: "Portal contact form", portal: "https://www.ten.com/en/contact", note: "HPCL Mumbai Refinery Modernization (€250M–€500M)." },
+  { name: "Toyo Engineering India", loc: "Toyo House, LBS Marg, Kanjurmarg (W), Mumbai 400078", phone: "+91-22-5072 7000", email: "Vendor portal", portal: "https://www.toyo-eng.com/in/en/vendors/vendor_registration/", note: "Near Kurla! BPCL Kochi PP & GNFC Bharuch AN-II EPCC." },
+  { name: "thyssenkrupp Uhde India", loc: "Uhde House, LBS Marg, Vikhroli (W), Mumbai 400083 · Pune", phone: "+91-22-4047 8000 · Pune: +91-20-4621 1100", email: "tkuipl.mktg@thyssenkrupp.com", portal: "https://www.thyssenkrupp-uhde.com/india/en/vendors", note: "Near Kurla! Chemical/fertiliser EPC & GNFC plants." },
+  { name: "Worley India (ex-Jacobs)", loc: "Andheri (E), Mumbai 400069", phone: "+91-22-6133 2000", email: "sales.india@worley.com", portal: "https://www.worley.com/en/about-us/where-we-operate/india", note: "Major refinery/petrochem/metals EPCM." },
+  { name: "Aker Solutions India", loc: "Mumbai 400042", phone: "+91-22-6691 5901", email: "Portal contact", portal: "https://www.akersolutions.com/", note: "Subsea, offshore & energy engineering." },
+  { name: "Siemens Energy India", loc: "Birla Aurora, Worli, Mumbai 400030", phone: "1800-410-8438 · +91-22-6251 7000", email: "contact@siemens-energy-india.com", portal: "https://www.siemens-energy-india.com/corporate-info.html", note: "Separate entity from Siemens Fire; power & T&D." },
+];
+
+const EPC_BUYERS = [
+  { name: "Afcons Infrastructure Ltd", loc: "Afcons House, Andheri (W), Mumbai 400053", phone: "+91-22-6719 1000", email: "Switchboard / Portal", portal: "https://afcons.com/contact-us/", note: "Metro, bridges, marine & overseas heavy steel/TMT." },
+  { name: "AM/NS India", loc: "Raheja Towers, BKC, Bandra (E), Mumbai 400051 · Hazira", phone: "1800 309 8905 · +91 7208414333", email: "brands@amns.in", portal: "https://www.amns.in/contact-us", note: "Right beside Kurla; integrated steel capex & raw steel source." },
+  { name: "JSW Steel Ltd", loc: "BKC, Mumbai · Dolvi (Raigad)", phone: "Verify on portal", email: "Portal contact", portal: "https://www.jsw.in/", note: "Plant expansion structural steel & raw steel procurement." },
+  { name: "Tata Projects Ltd", loc: "Mumbai / Hyderabad", phone: "Verify on portal", email: "Portal contact", portal: "https://www.tataprojects.com/", note: "Greenfield facilities (Sambhajinagar, Nov 2026), metro & power." },
+  { name: "L&T Energy Hydrocarbon", loc: "Mumbai / Hazira / Modular Fab", phone: "Verify on portal", email: "Portal contact", portal: "https://www.larsentoubro.com/", note: "Large 2026 onshore/offshore & GCC EPC backlog." },
+];
+
+const OPEN_RFQS = [
+  { cons: "EIL", ref: "AKD/B860-810-PK-T-3002/4", scope: "Konkan LNG package", due: "05 Jan 2027", url: "https://tenders.eil.co.in/NewTenders/nit$open$mr" },
+  { cons: "EIL", ref: "JP/B653-000-MP-T-9530/1011", scope: "ONGC Hazira package", due: "05 Jan 2027", url: "https://tenders.eil.co.in/NewTenders/nit$open$mr" },
+  { cons: "EIL", ref: "B885-078-RA-MR-6001/1", scope: "IOCL Panipat material req", due: "07 Jan 2027", url: "https://tenders.eil.co.in/NewTenders/nit$open$mr" },
+  { cons: "EIL", ref: "B862-000-WB-MR-3335/559", scope: "Petronet LNG material req", due: "18 Jan 2027", url: "https://tenders.eil.co.in/NewTenders/nit$open$mr" },
+  { cons: "MECON", ref: "MEC/11/22/M/0065/TS-036B", scope: "SAIL Durgapur BF-3 fab steel (reference)", due: "Closed 25 Nov 2026", url: "https://www.meconlimited.co.in/TenderArchive.aspx" },
+  { cons: "MECON", ref: "CSR Badminton Centre", scope: "MECON CSR building/structure tender", due: "04 Jan 2027", url: "https://www.meconlimited.co.in/TenderArchive.aspx" },
+];
+
+const RAIL_AVIATION_ORGS = [
+  { name: "North Western Railway (NWR)", sector: "Railway", note: "HQ Jaipur; Jodhpur ₹469.20 Cr & 12 Mega Bridges ₹322.79 Cr (open-web steel girders).", search: "NWR", url: "https://www.ireps.gov.in/" },
+  { name: "Western Railway (WR)", sector: "Railway", note: "Miral active works: Indore, Rajkot & Ahmedabad divisions (IND-UJN-DL-20, etc.).", search: "Western Railway", url: "https://www.ireps.gov.in/" },
+  { name: "Central Railway (CR)", sector: "Railway", note: "HQ CSMT Mumbai; listed on miralinfra.in (major MMR steel/bridge buyer).", search: "Central Railway", url: "https://www.ireps.gov.in/" },
+  { name: "Rail Vikas Nigam Ltd (RVNL)", sector: "Railway", note: "CST Mumbai unit; Miral pier jacketing + ₹1,978 Cr reported 2026 batch.", search: "RVNL", url: "https://rvnl.org/" },
+  { name: "Mumbai Railway Vikas Corp (MRVC)", sector: "Railway", note: "Churchgate HQ; Carshed ₹187.49 Cr est., Vasai–Virar ₹113.57 Cr L1, Neral/Kasara.", search: "MRVC", url: "https://mrvc.indianrailways.gov.in/" },
+  { name: "MRIDC / MahaRail", sector: "Railway", note: "MH Govt + Railway JV; active Steel Girder EoI (Sep 2026).", search: "MRIDC", url: "https://www.maharail.com/active-tenders.php" },
+  { name: "RITES Limited", sector: "Railway", note: "Miral awarded ₹193.61 Cr MCL Lakhanpur Phase-II (AOC 30 Mar 2026).", search: "RITES", url: "https://www.rites.com/" },
+  { name: "IRCON International Ltd", sector: "Railway", note: "Miral L1 (₹29.13 Cr) on Godhra–Limkheda RUB/ROB balance works.", search: "IRCON", url: "https://www.ircon.org/" },
+  { name: "DFCCIL", sector: "Railway", note: "MIRAL-SNCC JV ₹98.76 Cr LOA (Panoli–New Sanjali, Vadodara).", search: "DFCCIL", url: "https://dfccil.com/" },
+  { name: "IPRCL (Extra Portal Match)", sector: "Railway", note: "₹35.7 Cr prior award to Miral + ₹1.73 Cr Lothal bid (Dec 2026).", search: "IPRCL", url: "https://www.iprcl.in/" },
+  { name: "Airports Authority of India (AAI)", sector: "Aviation", note: "Terminal steel, canopy PEB & fire systems; active Dec 2026 watch slot.", search: "AAI", url: "https://www.aai.aero/en/tender/tender-search" },
+];
+
+const FIRE_BRANDS = [
+  { id: "fb-nitin", name: "Nitin Fire Protection Industries", loc: "Vidyavihar (W), Mumbai 400086 (Neelkanth Business Park)", phone: "+91-22-4045 7000", email: "sales@nitinfire.com", note: "Beside Kurla! 16 Dec 2026 BSE Reg 30 Data Centre fire PO." },
+  { id: "fb-tyco", name: "Tyco / Johnson Controls India", loc: "Sion, Mumbai 400022 (Godrej Coliseum) · Thane · Kanjurmarg", phone: "Sion: 022-6905 7100 · Pune: 020-6606 7100", email: "johnsoncontrols.in/contact-us", note: "Marine, oil & gas, detection & suppression." },
+  { id: "fb-siemens", name: "Siemens Fire (Siemens Ltd.)", loc: "Worli, Mumbai 400030 · Airoli, Navi Mumbai 400708", phone: "+91-22-3967 7000 · Airoli: +91-22-6855 3000 · 1800-209-1800", email: "Portal contact", note: "Separate division from Siemens Energy India." },
+  { id: "fb-honeywell", name: "Honeywell (Automation India)", loc: "Hadapsar Indl Estate, Pune 411013", phone: "020-66039400 / 71148888 · 1800-233-4501", email: "india.communications@honeywell.com", note: "NOTIFIER, Morley-IAS, System Sensor (heavy PSU Approved Make)." },
+  { id: "fb-ceasefire", name: "Ceasefire Industries", loc: "New Delhi HQ · Colaba, Mumbai 400005", phone: "1800-120-3473 / 9540-666-666", email: "response@ceasefire.in", note: "Total flooding, in-panel, hydrants & Africa exports." },
+  { id: "fb-ravel", name: "Ravel Electronics", loc: "Chennai HQ · Mahindra World City Plant", phone: "+91-44-6739 3500 · Sales: +91-44-4204 0204 · 1800-1200-72835", email: "sales@ravelfire.com", note: "Fire alarm panels & detectors (verify Mumbai branch locally)." },
+  { id: "fb-agni", name: "Agni Devices Pvt. Ltd.", loc: "Vikas Puri, New Delhi 110018 · Kundli Plant", phone: "+91-9818686674", email: "Info@agnidevices.com", note: "ISI-marked fire fighting & electronic panels." },
+  { id: "fb-safex", name: "Safex Fire Services Ltd.", loc: "Lower Parel (W), Mumbai 400013 (Dhanraj Mill)", phone: "+91 7039012639", email: "inquiry@safexfire.com", note: "Mumbai local manufacturer — fire safety & extinguishers." },
+  { id: "fb-newage", name: "NewAge Fire Protection", loc: "4, Champaklal Udyog Bhavan, Sion (E), Mumbai 400022", phone: "022-43511500 (confirm current)", email: "nextgen@newagefireprotection.com", note: "Sion (E) near Kurla! NextGen fire control & equipment." },
+  { id: "fb-gunnebo", name: "Gunnebo India", loc: "Akruti SMC, LBS Marg, Thane (W), Mumbai 400601", phone: "022-67803500", email: "info.in@gunnebo.com", note: "Verify current PSU enlistment status (dormant flag seen on 1 EIL NIT)." },
+  { id: "fb-minimax", name: "Minimax Fire (India)", loc: "Mumbai / Andheri (E) (confirm office)", phone: "Use live X-Ray link", email: "Use live X-Ray link", note: "Specified industrial suppression & fire engineering brand." },
+  { id: "fb-zenith", name: "Zenith Fire Services (I) Pvt. Ltd.", loc: "Plot A-149/02, Khairane MIDC-TTC, Navi Mumbai 400710", phone: "+91-9820077229", email: "zenithfire@zenithfire.com", note: "Navi Mumbai TTC MIDC fire systems & services." },
+];
+
+const PORTALS = [
+  ["CPPP (eProcure)", "Central PSU / MES / Income Tax / Defence", "https://eprocure.gov.in/"],
+  ["GeM", "₹1+ fire alarms, spares, AMC & goods", "https://gem.gov.in/"],
+  ["IREPS", "NWR, WR, CR, RVNL, MRVC tenders & AOCs", "https://www.ireps.gov.in/"],
+  ["MahaTenders", "MSETCL, MH PWD & state fire/civil", "https://mahatenders.gov.in/"],
+  ["MahaRail (MRIDC)", "Composite steel girders & ROBs", "https://www.maharail.com/active-tenders.php"],
+  ["EIL e-Vendor (OSEMS)", "Dangote, refinery PMC/EPCM enlistment", "https://enlist.eil.co.in/osems/Home"],
+  ["EIL Live Tenders", "Open refinery/LNG RFQs", "https://tenders.eil.co.in/NewTenders/nit$open$mr"],
+  ["MECON CVD Portal", "Vendor registration for SAIL/steel", "http://orclsvr.meconinfo.co.in/ords/f?p=103"],
+  ["MECON Tenders", "Steel plant & CHP archives", "https://www.meconlimited.co.in/TenderArchive.aspx"],
+  ["Defence eProc", "MES / Air Force fire & civil", "https://defproc.gov.in/"],
+  ["NSE Corporate Filings", "₹50 Cr+ listed order-win disclosures", "https://www.nseindia.com/companies-listing/corporate-filings-announcements"],
+  ["BSE Corporate Filings", "Reg 30 order wins (e.g. Nitin Fire, RVNL)", "https://www.bseindia.com/"],
+  ["AAI Tenders", "Airport terminal EPC & fire works", "https://www.aai.aero/en/tender/tender-search"],
+  ["InfraLens / TenderKart", "Railway & infra AOC intelligence", "https://tenders.infralens.in/"],
+];
+
+const CHECKLIST_ITEMS = [
+  "Company Profile PDF (1-page Steel/TMT/Fab + 1-page Fire & Life Safety)",
+  "GST Registration Certificate (MH + target states)",
+  "Udyam / MSME Registration (for EMD exemptions & TReDS)",
+  "PAN, Incorporation Deed & Bank Cancelled Cheque",
+  "Last 3 Years Audited Balance Sheets & Turnover Certificate",
+  "Completion Certificates / PO Copies (Steel & Fire separately)",
+  "Class-3 Digital Signature Certificate (DSC — Signing + Encryption)",
+  "GeM Seller Profile + OEM Authorisation / MAF (for Fire/VESDA)",
+  "EIL OSEMS & MECON CVD Vendor Enlistment Submitted",
+  "MahaTenders & IREPS Active Bidder Account",
+  "TReDS Registration (RXIL / M1xchange / Invoicemart)",
+  "Monthly JSON Backup saved to Google Drive",
+];
+
+// =========================================================================
+// STATE
+// =========================================================================
+let state = {
+  mode: "steel", // steel | fire | all
+  tab: "projects",
+  view: "cards", // cards | table
+  crmView: "table", // table | kanban
+  lang: lsGet("wootz_lang", "hi"),
+  theme: lsGet("wootz_theme", "dark"),
+  valBand: "ALL",
+  sector: "ALL",
+  tag: "ALL",
+  pitchChannel: "email",
+  shortlist: lsGet("wootz_shortlist", []),
+  customAwards: lsGet("wootz_custom_awards", []),
+  autoCache: lsGet("wootz_auto_cache", { lastUpdated: "", items: [] }),
+  crm: lsGet("wootz_crm", [
+    { id: "lead-seed-1", company: "Miral Infrastructure", project: "RITES Lakhanpur ₹193.61 Cr / IRCON Godhra ROB", stage: "Identified", valCr: 0, contact: "Kalpesh Sharma / Arvind Sharma", channel: "079-22892651 · miralinfra@rediffmail.com", notes: "Verify TMT & girder steel demand." },
+    { id: "lead-seed-2", company: "Nitin Fire Protection Industries", project: "Navi Mumbai Data Centre Fire PO", stage: "Identified", valCr: 0, contact: "Purchase / Projects Desk", channel: "+91-22-4045 7000 · sales@nitinfire.com", notes: "Vidyavihar W — close to Kurla. Pitch MS fire-pipe & supports." }
+  ]),
+  fireStatus: lsGet("wootz_fire_status", {}),
+  checklist: lsGet("wootz_checklist", {}),
+};
+
+document.documentElement.setAttribute("data-theme", state.theme);
+
+function toast(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(window._t);
+  window._t = setTimeout(() => { el.style.display = "none"; }, 3600);
+}
+
+function getAllProjects() {
+  const autoItems = (state.autoCache && Array.isArray(state.autoCache.items)) ? state.autoCache.items : [];
+  const custom = Array.isArray(state.customAwards) ? state.customAwards : [];
+  // Deduplicate by ID; curated/custom take priority over auto duplicate
+  const map = new Map();
+  [...CURATED_PROJECTS.map(p => ({ ...p, _origin: "curated" })),
+   ...custom.map(p => ({ ...p, _origin: "custom" })),
+   ...autoItems.map(p => ({ ...p, _origin: "auto", autoFetched: true }))
+  ].forEach(p => {
+    if (p && p.id && !map.has(p.id)) map.set(p.id, p);
+  });
+  return Array.from(map.values());
+}
+
+// =========================================================================
+// LIVE ./data.json AUTO-LOADER (SAFE MERGE — NEVER OVERWRITES CRM/SHORTLIST)
+// =========================================================================
+function updateSyncBadge(status, label) {
+  const dot = document.getElementById("syncDot");
+  const txt = document.getElementById("syncStatusText");
+  dot.className = "dot " + (status === "live" ? "live" : "warn");
+  txt.textContent = label;
+}
+
+async function syncLiveFeed(manual = false) {
+  const btn = document.getElementById("btnSyncFeed");
+  btn.disabled = true;
+  btn.textContent = "⟳ Syncing...";
+  try {
+    const res = await fetch("./data.json?t=" + Date.now(), { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    const incoming = Array.isArray(data) ? data : (Array.isArray(data.items) ? data.items : []);
+    const prevIds = new Set(((state.autoCache && state.autoCache.items) || []).map(x => x.id));
+    let newCount = 0;
+    incoming.forEach(x => { if (x && x.id && !prevIds.has(x.id)) newCount++; });
+
+    const ts = data.lastUpdated || (new Date().toLocaleString("en-IN", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }));
+    state.autoCache = { lastUpdated: ts, items: incoming };
+    lsSet("wootz_auto_cache", state.autoCache);
+
+    if (incoming.length > 0) {
+      updateSyncBadge("live", `Auto-Updated: ${ts} (${incoming.length})`);
+      if (manual) toast(`Synced! ${incoming.length} live records loaded (+${newCount} new). CRM & Shortlists safe.`);
+    } else {
+      updateSyncBadge("warn", ts ? `Checked: ${ts} (0 items yet)` : "Feed empty — run GitHub Action");
+      if (manual) toast("Connected to data.json, but 0 auto items yet. Run your GitHub Action once!");
+    }
+    refreshAll();
+  } catch (err) {
+    const cachedTs = state.autoCache && state.autoCache.lastUpdated;
+    const cachedN = state.autoCache && state.autoCache.items ? state.autoCache.items.length : 0;
+    if (cachedN > 0) {
+      updateSyncBadge("warn", `Cached: ${cachedTs} (${cachedN})`);
+    } else {
+      updateSyncBadge("warn", "Snapshot: 22 Dec 2026 (offline)");
+    }
+    if (manual) {
+      toast("Live ./data.json unavailable (expected when opened locally from disk). Works automatically on GitHub Pages!");
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "⟳ Sync Live Feed";
+  }
+}
+
+function clearAutoCache() {
+  state.autoCache = { lastUpdated: "", items: [] };
+  lsSet("wootz_auto_cache", state.autoCache);
+  updateSyncBadge("warn", "Snapshot: 22 Dec 2026");
+  refreshAll();
+  toast("Auto-feed cache cleared (CRM & Shortlists untouched).");
+}
+
+// =========================================================================
+// MODE, TABS, LANG, THEME
+// =========================================================================
+function setMode(m) {
+  state.mode = m;
+  document.getElementById("modeSteel").className = "mode-btn" + (m === "steel" ? " active-steel" : "");
+  document.getElementById("modeFire").className = "mode-btn" + (m === "fire" ? " active-fire" : "");
+  document.getElementById("modeAll").className = "mode-btn" + (m === "all" ? " active-all" : "");
+  renderProjects();
+}
+
+function openTab(id) {
+  state.tab = id;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === id));
+  document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === "tab-" + id));
+  if (id === "tools") renderCharts();
+}
+
+function toggleLang() {
+  state.lang = state.lang === "en" ? "hi" : "en";
+  lsSet("wootz_lang", state.lang);
+  document.getElementById("pitchLang").value = state.lang;
+  document.getElementById("subline").textContent = state.lang === "hi"
+    ? "Steel, EPCM, Railway/Aviation & Fire (₹1+) · Kurla, Mumbai se daily BD hub"
+    : "Steel, EPCM, Railway/Aviation & Fire (₹1+) · Kurla, Mumbai";
+  buildPitch();
+  toast("Language switched to " + (state.lang === "hi" ? "Hinglish" : "English"));
+}
+
+function toggleTheme() {
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", state.theme);
+  lsSet("wootz_theme", state.theme);
+}
+
+// =========================================================================
+// FILTERING & RENDER PROJECTS
+// =========================================================================
+function setFilterChip(key, val, btn) {
+  state[key] = val;
+  const parent = btn.parentElement;
+  parent.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderProjects();
+}
+
+function resetFilters() {
+  document.getElementById("qSearch").value = "";
+  document.getElementById("qRegion").value = "ALL";
+  document.getElementById("qFit").value = "ALL";
+  document.getElementById("qOrigin").value = "ALL";
+  document.getElementById("chkMmr").checked = false;
+  document.getElementById("chkShortlist").checked = false;
+  document.getElementById("chkAutoOnly").checked = false;
+  state.valBand = "ALL"; state.sector = "ALL"; state.tag = "ALL";
+  ["valBandChips", "sectorChips", "tagChips"].forEach(id => {
+    document.querySelectorAll("#" + id + " .chip").forEach((c, i) => c.classList.toggle("active", i === 0));
+  });
+  renderProjects();
+}
+
+function filterBySearch(term) {
+  setMode("all");
+  openTab("projects");
+  resetFilters();
+  document.getElementById("qSearch").value = term;
+  renderProjects();
+}
+
+function matchesValueBand(p, band) {
+  if (band === "ALL") return true;
+  if (!p.valueKnown || !(p.valueCr > 0)) return false;
+  if (band === "UNDER10L") return p.valueCr > 0 && p.valueCr < 0.10;
+  if (band === "10L_1CR") return p.valueCr >= 0.10 && p.valueCr < 1.0;
+  if (band === "1_50CR") return p.valueCr >= 1.0 && p.valueCr < 50.0;
+  if (band === "50CR_PLUS") return p.valueCr >= 50.0;
+  return true;
+}
+
+function getFilteredProjects() {
+  const q = document.getElementById("qSearch").value.trim().toLowerCase();
+  const region = document.getElementById("qRegion").value;
+  const fit = document.getElementById("qFit").value;
+  const origin = document.getElementById("qOrigin").value;
+  const mmrOnly = document.getElementById("chkMmr").checked;
+  const slOnly = document.getElementById("chkShortlist").checked;
+  const autoOnly = document.getElementById("chkAutoOnly").checked;
+  const sortBy = document.getElementById("qSort").value;
+  const slSet = new Set(state.shortlist);
+
+  let items = getAllProjects().filter(p => {
+    if (state.mode !== "all" && p.mode !== state.mode) return false;
+    if (region !== "ALL" && p.region !== region) return false;
+    if (fit !== "ALL" && p.steelFit !== fit) return false;
+    if (origin !== "ALL" && p._origin !== origin) return false;
+    if (mmrOnly && !p.mmrPriority) return false;
+    if (slOnly && !slSet.has(p.id)) return false;
+    if (autoOnly && p._origin !== "auto") return false;
+    if (!matchesValueBand(p, state.valBand)) return false;
+    if (state.sector !== "ALL" && p.buyerSector !== state.sector) return false;
+    if (state.tag !== "ALL" && !(p.supplyTags || []).includes(state.tag)) return false;
+    if (q) {
+      const hay = [
+        p.title, p.client, p.winner, p.consultant, p.location, p.scope, p.wootzAngle,
+        p.buyerSector, (p.supplyTags || []).join(" "), (p.matchedEntities || []).join(" ")
+      ].join(" ").toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (sortBy === "date_desc") items.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  else if (sortBy === "val_desc") items.sort((a, b) => (b.valueCr || 0) - (a.valueCr || 0));
+  else if (sortBy === "val_asc") items.sort((a, b) => (a.valueCr || 999999) - (b.valueCr || 999999));
+  return items;
+}
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+}
+
+function toggleShortlist(id) {
+  const i = state.shortlist.indexOf(id);
+  if (i >= 0) state.shortlist.splice(i, 1);
+  else state.shortlist.push(id);
+  lsSet("wootz_shortlist", state.shortlist);
+  renderProjects();
+  updateKpis();
+}
+
+function toggleViewMode() {
+  state.view = state.view === "cards" ? "table" : "cards";
+  document.getElementById("btnViewToggle").textContent = state.view === "cards" ? "☰ Table View" : "⊞ Cards View";
+  renderProjects();
+}
+
+function renderProjects() {
+  const items = getFilteredProjects();
+  const box = document.getElementById("projectsContainer");
+  const slSet = new Set(state.shortlist);
+
+  document.getElementById("kpiVisible").textContent = items.length;
+  updateKpis();
+
+  if (!items.length) {
+    box.innerHTML = `<div class="section-box muted">No projects match current filters. Click <strong>Reset</strong> or switch mode (<strong>Steel</strong> / <strong>Fire &amp; VESDA</strong> / <strong>All Combined</strong>).</div>`;
+    return;
+  }
+
+  if (state.view === "table") {
+    box.innerHTML = `<div class="table-wrap"><table>
+      <thead><tr><th>★</th><th>Date</th><th>Project / Headline</th><th>Client</th><th>Winner</th><th>Value</th><th>Sector / Region</th><th>Origin</th><th>Actions</th></tr></thead>
+      <tbody>${items.map(p => `<tr>
+        <td><button class="btn btn-sm btn-star ${slSet.has(p.id) ? "active" : ""}" onclick="toggleShortlist('${esc(p.id)}')">${slSet.has(p.id) ? "★" : "☆"}</button></td>
+        <td>${esc(p.date || "")}</td>
+        <td><strong>${esc(p.title)}</strong><br><span class="small muted">${(p.supplyTags || []).slice(0,4).map(esc).join(" · ")}</span></td>
+        <td>${esc(p.client)}</td>
+        <td>${esc(p.winner)}</td>
+        <td><strong>${esc(p.valueText)}</strong></td>
+        <td>${esc(p.buyerSector)}<br><span class="small muted">${esc(p.location)}</span></td>
+        <td>${p._origin === "auto" ? '<span class="tag auto">Auto</span>' : (p._origin === "custom" ? '<span class="tag">Custom</span>' : '<span class="tag">Curated</span>')}</td>
+        <td style="white-space:nowrap;">
+          <button class="btn btn-sm" onclick="addProjectToCrm('${esc(p.id)}')">+CRM</button>
+          <button class="btn btn-sm" onclick="openXRayByProject('${esc(p.id)}')">Heads</button>
+          ${p.sourceUrl ? `<a class="btn btn-sm" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">↗</a>` : ""}
+        </td>
+      </tr>`).join("")}</tbody>
+    </table></div>`;
+    return;
+  }
+
+  box.innerHTML = `<div class="cards-grid">${items.map(p => {
+    const isSl = slSet.has(p.id);
+    const isAuto = p._origin === "auto";
+    return `<article class="card ${isAuto ? "is-auto" : ""} ${p.mode === "fire" ? "is-fire" : "is-steel"}">
+      <div class="card-top">
+        <h3 class="card-title">${esc(p.title)}</h3>
+        <span class="val-badge">${esc(p.valueText || "Refer Source")}</span>
+      </div>
+      <div class="badges">
+        ${isAuto ? `<span class="tag auto">Auto-Fetched · GitHub</span>` : ""}
+        ${p._origin === "custom" ? `<span class="tag">My Added</span>` : ""}
+        ${p.mode === "fire" ? `<span class="tag fire">Fire &amp; VESDA</span>` : ""}
+        ${p.mmrPriority ? `<span class="tag mmr">Mumbai / MMR</span>` : ""}
+        <span class="tag">${esc(p.buyerSector)}</span>
+        <span class="tag ${p.steelFit === "Direct 100%" ? "fit-direct" : ""}">${esc(p.steelFit)}</span>
+        <span class="tag">${esc(p.stage)}</span>
+      </div>
+      <div class="meta-grid">
+        <div><span>Awarding Client</span>${esc(p.client)}</div>
+        <div><span>Winner (+ JV/Sub)</span>${esc(p.winner)}</div>
+        <div><span>PMC / Source</span>${esc(p.consultant)}</div>
+        <div><span>Location / Date</span>${esc(p.location)} · ${esc(p.date || "")}</div>
+      </div>
+      ${(p.matchedEntities && p.matchedEntities.length) ? `<p class="card-muted"><strong>Matched:</strong> ${p.matchedEntities.map(esc).join(", ")}</p>` : ""}
+      <p class="card-text"><strong>Scope:</strong> ${esc(p.scope)}</p>
+      <p class="card-muted"><strong>Exclusions / Note:</strong> ${esc(p.exclusions)}</p>
+      <p class="card-muted"><strong>Wootz Angle:</strong> ${esc(p.wootzAngle)}</p>
+      <div class="badges">${(p.supplyTags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="card-actions">
+        <button class="btn btn-sm btn-star ${isSl ? "active" : ""}" onclick="toggleShortlist('${esc(p.id)}')">${isSl ? "★ Saved" : "☆ Shortlist"}</button>
+        <button class="btn btn-sm btn-primary" onclick="addProjectToCrm('${esc(p.id)}')">+ CRM</button>
+        <button class="btn btn-sm" onclick="openPitchByProject('${esc(p.id)}')">Draft Pitch</button>
+        <button class="btn btn-sm" onclick="openXRayByProject('${esc(p.id)}')">Find Heads</button>
+        ${p.sourceUrl ? `<a class="btn btn-sm" href="${esc(p.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a>` : ""}
+      </div>
+    </article>`;
+  }).join("")}</div>`;
+}
+
+// =========================================================================
+// DIRECTORIES
+// =========================================================================
+function renderDirectories() {
+  document.getElementById("consultantsGrid").innerHTML = CONSULTANTS.map(c => `
+    <div class="dir-card">
+      <h4>${esc(c.name)}</h4>
+      <div class="small muted">${esc(c.loc)}</div>
+      <div class="small"><strong>Phone:</strong> ${esc(c.phone)}</div>
+      <div class="small"><strong>Email:</strong> ${esc(c.email)}</div>
+      <div class="small muted">${esc(c.note)}</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+        <a class="btn btn-sm btn-primary" href="${esc(c.portal)}" target="_blank" rel="noopener">Vendor Portal ↗</a>
+        <button class="btn btn-sm" onclick="openXRay('${esc(c.name)}','','Vendor Development Purchase')">Find Heads</button>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("epcBuyersGrid").innerHTML = EPC_BUYERS.map(c => `
+    <div class="dir-card">
+      <h4>${esc(c.name)}</h4>
+      <div class="small muted">${esc(c.loc)}</div>
+      <div class="small"><strong>Phone:</strong> ${esc(c.phone)}</div>
+      <div class="small"><strong>Email:</strong> ${esc(c.email)}</div>
+      <div class="small muted">${esc(c.note)}</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+        <a class="btn btn-sm btn-primary" href="${esc(c.portal)}" target="_blank" rel="noopener">Portal ↗</a>
+        <button class="btn btn-sm" onclick="openXRay('${esc(c.name)}','','SCM Procurement Steel')">Find Heads</button>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("rfqsBody").innerHTML = OPEN_RFQS.map(r => `
+    <tr><td><strong>${esc(r.cons)}</strong></td><td>${esc(r.ref)}</td><td>${esc(r.scope)}</td><td>${esc(r.due)}</td><td><a class="btn btn-sm" href="${esc(r.url)}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join("");
+
+  renderRailOrgs("ALL");
+
+  document.getElementById("fireBrandsGrid").innerHTML = FIRE_BRANDS.map(b => {
+    const st = state.fireStatus[b.id] || "Target";
+    return `<div class="dir-card" style="border-top:3px solid var(--fire);">
+      <h4>${esc(b.name)}</h4>
+      <div class="small muted">${esc(b.loc)}</div>
+      <div class="small"><strong>Phone:</strong> ${esc(b.phone)}</div>
+      <div class="small"><strong>Email:</strong> ${esc(b.email)}</div>
+      <div class="small muted">${esc(b.note)}</div>
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap; margin-top:6px;">
+        <select class="btn btn-sm" onchange="setFireStatus('${esc(b.id)}', this.value)">
+          ${["Target","Approached","Applied","Approved Make","Partner"].map(opt => `<option ${st === opt ? "selected" : ""}>${opt}</option>`).join("")}
+        </select>
+        <button class="btn btn-sm" onclick="openPitchFor('${esc(b.name)}','Fire Protection / VESDA / MS Pipe Support','fire')">Pitch</button>
+        <button class="btn btn-sm" onclick="openXRay('${esc(b.name)}','','Fire Alarm VESDA Purchase')">Find Heads</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  document.getElementById("portalsBody").innerHTML = PORTALS.map(([n,f,u]) =>
+    `<tr><td><strong>${esc(n)}</strong></td><td class="small muted">${esc(f)}</td><td><a class="btn btn-sm" href="${esc(u)}" target="_blank" rel="noopener">Open ↗</a></td></tr>`).join("");
+
+  document.getElementById("checklistBox").innerHTML = CHECKLIST_ITEMS.map((item, i) => `
+    <label class="checklist-item">
+      <input type="checkbox" ${state.checklist[i] ? "checked" : ""} onchange="toggleChecklist(${i}, this.checked)" />
+      <span>${esc(item)}</span>
+    </label>`).join("");
+}
+
+function renderRailOrgs(filterSector, btn) {
+  if (btn) {
+    btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+    btn.classList.add("active");
+  }
+  const list = RAIL_AVIATION_ORGS.filter(o => filterSector === "ALL" || o.sector === filterSector);
+  document.getElementById("railOrgsGrid").innerHTML = list.map(o => `
+    <div class="dir-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h4>${esc(o.name)}</h4>
+        <span class="tag">${esc(o.sector)}</span>
+      </div>
+      <div class="small muted">${esc(o.note)}</div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+        <button class="btn btn-sm btn-primary" onclick="filterBySearch('${esc(o.search)}')">View Linked Tenders</button>
+        <a class="btn btn-sm" href="${esc(o.url)}" target="_blank" rel="noopener">Portal ↗</a>
+        <button class="btn btn-sm" onclick="openXRay('${esc(o.name)}','','Chief Engineer Procurement')">Find Heads</button>
+      </div>
+    </div>`).join("");
+}
+
+function setFireStatus(id, val) {
+  state.fireStatus[id] = val;
+  lsSet("wootz_fire_status", state.fireStatus);
+  toast("Saved Approved-Make status: " + val);
+}
+
+function toggleChecklist(i, checked) {
+  state.checklist[i] = checked;
+  lsSet("wootz_checklist", state.checklist);
+}
+
+// =========================================================================
+// X-RAY SEARCH MODAL
+// =========================================================================
+function openXRay(primary, secondary, roleHint) {
+  const cleanCo = (primary || secondary || "India infrastructure company")
+    .replace(/Verify in Source.*|Not Disclosed.*|Open for Bidding|Active Watch Slot|EoI Shortlist|Bidders incl\./gi, "")
+    .trim() || (secondary || "Infrastructure");
+  const links = [
+    { label: "LinkedIn — Purchase / SCM / Vendor Dev", q: `site:linkedin.com/in "${cleanCo}" (Purchase OR Procurement OR SCM OR "Vendor Development")` },
+    { label: "LinkedIn — Project / Structural / Fire Lead", q: `site:linkedin.com/in "${cleanCo}" ("Project Head" OR Structural OR Piping OR Fire OR VESDA OR Tender)` },
+    { label: "Google — Official Vendor Registration & NIT Emails", q: `"${cleanCo}" ("vendor registration" OR "empanelment" OR "purchase@" OR "tender@" OR "procurement@")` },
+  ];
+  if (secondary && secondary !== cleanCo && !/Verify|Not Disclosed/i.test(secondary)) {
+    links.push({ label: `Awarding Client Dept — ${secondary}`, q: `site:linkedin.com/in "${secondary}" (Procurement OR Engineer OR Purchase)` });
+  }
+  document.getElementById("xrayTitle").textContent = "Find Decision-Makers: " + cleanCo;
+  document.getElementById("xrayLinks").innerHTML = links.map(l =>
+    `<a class="xray-link" href="https://www.google.com/search?q=${encodeURIComponent(l.q)}" target="_blank" rel="noopener">${esc(l.label)} ↗<small>${esc(l.q)}</small></a>`
+  ).join("");
+  document.getElementById("xrayModal").classList.add("open");
+}
+function openXRayByProject(id) {
+  const p = getAllProjects().find(x => x.id === id);
+  if (!p) return;
+  openXRay(p.winner, p.client, p.buyerSector);
+}
+function openPitchByProject(id) {
+  const p = getAllProjects().find(x => x.id === id);
+  if (!p) return;
+  const target = (p.winner && !/Verify|Not Disclosed|Open for Bidding|Active Watch/i.test(p.winner)) ? p.winner : p.client;
+  const track = p.mode === "fire" ? "fire" : ((p.title || "").toLowerCase().includes("miral") ? "miral" : "steel");
+  openPitchFor(target, p.title, track);
+}
+function parseCsvLine(line) {
+  const out = [];
+  let cur = "", inQ = false;
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (inQ) {
+      if (ch === '"' && line[i + 1] === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQ = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') inQ = true;
+      else if (ch === ',') { out.push(cur); cur = ""; }
+      else cur += ch;
+    }
+  }
+  out.push(cur);
+  return out;
+}
+function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+// =========================================================================
+// CRM & MISSION BAR
+// =========================================================================
+function updateKpis() {
+  const all = getAllProjects();
+  document.getElementById("kpiCurated").textContent = all.filter(p => p._origin === "curated").length;
+  document.getElementById("kpiAuto").textContent = all.filter(p => p._origin === "auto").length;
+  document.getElementById("kpiShortlist").textContent = state.shortlist.length;
+  document.getElementById("kpiCrm").textContent = state.crm.length;
+
+  const wonCr = state.crm.filter(l => l.stage === "PO Won").reduce((s, l) => s + (parseFloat(l.valCr) || 0), 0);
+  const pct = Math.min(100, (wonCr / 1000) * 100);
+  document.getElementById("missionText").textContent = `₹${wonCr.toFixed(2)} Cr Won`;
+  document.getElementById("missionPct").textContent = `${pct.toFixed(2)}%`;
+  document.getElementById("missionFill").style.width = `${Math.max(pct, wonCr > 0 ? 1.5 : 0)}%`;
+}
+
+function addProjectToCrm(id) {
+  const p = getAllProjects().find(x => x.id === id);
+  if (!p) return;
+  openLeadModal({
+    company: p.winner && !/Verify|Not Disclosed/i.test(p.winner) ? p.winner : p.client,
+    project: p.title,
+    stage: "Identified",
+    valCr: p.valueCr || 0,
+    contact: "",
+    channel: "",
+    notes: p.sourceUrl || ""
+  });
+}
+
+function openLeadModal(prefill) {
+  document.getElementById("lId").value = (prefill && prefill.id) || "";
+  document.getElementById("lCompany").value = (prefill && prefill.company) || "";
+  document.getElementById("lProject").value = (prefill && prefill.project) || "";
+  document.getElementById("lStage").value = (prefill && prefill.stage) || "Identified";
+  document.getElementById("lValCr").value = (prefill && prefill.valCr) || "";
+  document.getElementById("lContact").value = (prefill && prefill.contact) || "";
+  document.getElementById("lChannel").value = (prefill && prefill.channel) || "";
+  document.getElementById("lNotes").value = (prefill && prefill.notes) || "";
+  document.getElementById("leadModal").classList.add("open");
+}
+
+function editLead(id) {
+  const l = state.crm.find(x => x.id === id);
+  if (l) openLeadModal(l);
+}
+
+function saveLead() {
+  const company = document.getElementById("lCompany").value.trim();
+  if (!company) { toast("Company name required."); return; }
+  const id = document.getElementById("lId").value || ("lead-" + Date.now());
+  const rec = {
+    id,
+    company,
+    project: document.getElementById("lProject").value.trim(),
+    stage: document.getElementById("lStage").value,
+    valCr: parseFloat(document.getElementById("lValCr").value) || 0,
+    contact: document.getElementById("lContact").value.trim(),
+    channel: document.getElementById("lChannel").value.trim(),
+    notes: document.getElementById("lNotes").value.trim(),
+  };
+  const idx = state.crm.findIndex(x => x.id === id);
+  if (idx >= 0) state.crm[idx] = rec; else state.crm.unshift(rec);
+  lsSet("wootz_crm", state.crm);
+  closeModal("leadModal");
+  renderCrm();
+  updateKpis();
+  toast("CRM Lead saved!");
+}
+
+function deleteLead(id) {
+  state.crm = state.crm.filter(x => x.id !== id);
+  lsSet("wootz_crm", state.crm);
+  renderCrm();
+  updateKpis();
+}
+
+function toggleCrmView() {
+  state.crmView = state.crmView === "table" ? "kanban" : "table";
+  document.getElementById("btnCrmView").textContent = state.crmView === "table" ? "Kanban View" : "Table View";
+  renderCrm();
+}
+
+function renderCrm() {
+  const box = document.getElementById("crmContainer");
+  if (state.crmView === "kanban") {
+    const stages = ["Identified", "Contacted", "RFQ / Quote", "Follow-up", "PO Won", "Lost"];
+    box.innerHTML = `<div class="kanban">${stages.map(st => {
+      const list = state.crm.filter(l => l.stage === st);
+      return `<div class="kb-col"><h4><span>${st}</span><span>${list.length}</span></h4>
+        ${list.map(l => `<div class="kb-item">
+          <strong>${esc(l.company)}</strong><br>
+          <span class="muted">${esc(l.project)}</span><br>
+          <strong>₹${(parseFloat(l.valCr)||0).toFixed(2)} Cr</strong>
+          <div style="margin-top:5px; display:flex; gap:5px;">
+            <button class="btn btn-sm" onclick="editLead('${esc(l.id)}')">Edit</button>
+            <button class="btn btn-sm" onclick="deleteLead('${esc(l.id)}')">✕</button>
+          </div>
+        </div>`).join("")}
+      </div>`;
+    }).join("")}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Project</th><th>Stage</th><th>Value (Cr)</th><th>Contact</th><th>Actions</th></tr></thead>
+    <tbody>${state.crm.map(l => `<tr>
+      <td><strong>${esc(l.company)}</strong></td>
+      <td class="small">${esc(l.project)}</td>
+      <td><span class="tag">${esc(l.stage)}</span></td>
+      <td>₹${(parseFloat(l.valCr)||0).toFixed(2)}</td>
+      <td class="small">${esc(l.contact)}<br><span class="muted">${esc(l.channel)}</span></td>
+      <td style="white-space:nowrap;">
+        <button class="btn btn-sm" onclick="editLead('${esc(l.id)}')">Edit</button>
+        <button class="btn btn-sm" onclick="deleteLead('${esc(l.id)}')">✕</button>
+      </td>
+    </tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+// =========================================================================
+// PITCH STUDIO
+// =========================================================================
+function openPitchFor(company, project, track) {
+  openTab("crm");
+  document.getElementById("pitchCompany").value = company || "";
+  document.getElementById("pitchProject").value = project || "";
+  document.getElementById("pitchTrack").value = track || "steel";
+  buildPitch();
+}
+
+function setPitchChannel(ch, btn) {
+  state.pitchChannel = ch;
+  btn.parentElement.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  buildPitch();
+}
+
+function buildPitch() {
+  const tr = document.getElementById("pitchTrack").value;
+  const lg = document.getElementById("pitchLang").value;
+  const co = document.getElementById("pitchCompany").value || "your team";
+  const pr = document.getElementById("pitchProject").value || "your ongoing projects";
+  const ch = state.pitchChannel;
+  let txt = "";
+
+  if (ch === "linkedin") {
+    txt = lg === "hi"
+      ? `Hi! Main Wootz Solutions (Mumbai) se hoon. ${co} ke "${pr}" mein ${tr === "fire" ? "Fire Alarm/VESDA/MS fire-pipe supports" : "TMT & fabricated structural steel"} supply/sub-contracting ke liye connect kar raha hoon. Correct Purchase contact ka naam milega?`
+      : `Hi! Reaching out from Wootz Solutions (Mumbai) regarding ${tr === "fire" ? "Fire/VESDA/MS fire-pipe support supply" : "TMT & fabricated steel supply"} for ${co}'s "${pr}". Could you point me to the right Procurement contact?`;
+    txt = txt.slice(0, 298);
+  } else if (ch === "whatsapp") {
+    txt = lg === "hi"
+      ? `Namaste Sir,\nWootz Solutions (Kurla, Mumbai) se message kar raha hoon.\n\n${co} ke "${pr}" ke liye hum ${tr === "fire" ? "Fire Alarm, Sprinkler, VESDA, Gas Suppression & MS fire-pipe/brackets" : "TMT bars, raw structural steel & FOB/PEB/bridge fabrication"} par competitive rates & fast West India delivery de sakte hain.\n\nKya main hamari 1-page Company Profile PDF yahan share kar sakta hoon?`
+      : `Hello Sir,\nGreetings from Wootz Solutions (Mumbai).\n\nFor ${co}'s "${pr}", we support ${tr === "fire" ? "Fire Alarm, Sprinkler, VESDA, Suppression & MS fire-pipe supports" : "TMT bars, raw structural steel & fabricated steel structures"} with reliable Mumbai/West India dispatch.\n\nMay I share our 1-page company profile and schedule a 5-minute intro call?`;
+  } else if (ch === "call") {
+    txt = lg === "hi"
+      ? `HQ SWITCHBOARD SCRIPT (${co}):\n1. "Hello ji, main Wootz Solutions Mumbai se bol raha hoon. ${tr === "miral" ? "Kalpesh Sharma ji (Tender) ya Arvind Sharma ji (Project)" : "Purchase / Vendor Development desk"} se baat ho sakti hai kya?"\n2. Buyer line pe: "Sir, aapke ${pr} ke regarding hum ${tr === "fire" ? "fire-pipe/brackets & VESDA/fire alarm partner quotes" : "TMT & fabricated structural steel"} supply karte hain. Bas 2 min — hamara vendor registration / enquiry email ID mil sakta hai?"`
+      : `HQ SWITCHBOARD SCRIPT (${co}):\n1. "Good morning, calling from Wootz Solutions, Mumbai. Could you connect me to the ${tr === "miral" ? "Tender Head (Mr. Kalpesh Sharma) or Project Head (Mr. Arvind Sharma)" : "Procurement / Vendor Development desk"}?"\n2. With buyer: "We supply ${tr === "fire" ? "Fire/VESDA equipment and MS fire-pipe/support steel" : "TMT bars & fabricated structural steel"} for ${pr}. Which official email should we send our vendor profile to?"`;
+  } else {
+    const subj = tr === "fire"
+      ? `Vendor Intro — Fire Protection / VESDA / MS Pipe Supports | ${pr}`
+      : `Vendor Intro — TMT & Structural Steel Fabrication | ${pr}`;
+    txt = lg === "hi"
+      ? `Subject: ${subj}\n\nNamaste ${co} Team,\n\nHum Wootz Solutions (Kurla, Mumbai) se hain. Aapke "${pr}" ke liye hum competitive pricing & timely West India delivery ke saath ${tr === "fire" ? "Fire Alarm, Sprinkler, VESDA, Clean-Agent Suppression & MS fire-pipe/brackets" : "TMT bars, raw structural steel, FOB/ROB steel girders & PEB fabrication"} offer karte hain.\n\nKripya hume Vendor Enlistment details aur concerned Purchase Engineer ka naam share karein. Profile PDF attached kar rahe hain.\n\nRegards,\nWootz Solutions | Mumbai`
+      : `Subject: ${subj}\n\nDear Procurement Team (${co}),\n\nGreetings from Wootz Solutions, Mumbai.\n\nWe would like to introduce our capabilities for "${pr}" — supplying ${tr === "fire" ? "Fire Alarm, Sprinkler, VESDA, Gas Suppression packages and fabricated MS fire-pipe supports" : "TMT bars, raw structural steel, bridge/FOB girders and PEB structural fabrication"} with fast West India / Pan-India logistics.\n\nCould you share your vendor registration process and the concerned buyer's email for upcoming RFQs?\n\nBest regards,\nWootz Solutions | Mumbai`;
+  }
+  document.getElementById("pitchOut").value = txt;
+  document.getElementById("pitchCount").textContent = `${txt.length} chars` + (ch === "linkedin" ? " (LinkedIn note cap: 300)" : "");
+}
+
+function copyPitch() {
+  const txt = document.getElementById("pitchOut").value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(() => toast("Pitch copied!")).catch(() => toast("Select text & Ctrl+C"));
+  } else toast("Select text & Ctrl+C");
+}
+
+function openMailto() {
+  const txt = document.getElementById("pitchOut").value;
+  const lines = txt.split("\n");
+  const subj = lines[0].startsWith("Subject:") ? lines.shift().replace("Subject:", "").trim() : "Wootz Solutions Introduction";
+  window.open(`mailto:?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(lines.join("\n").trim())}`, "_blank");
+}
+
+// =========================================================================
+// SVG ANALYTICS & CASH-FLOW CALCULATOR
+// =========================================================================
+function renderCharts() {
+  const all = getAllProjects();
+  const sectors = {};
+  all.forEach(p => { sectors[p.buyerSector || "Other"] = (sectors[p.buyerSector || "Other"] || 0) + 1; });
+  const entries = Object.entries(sectors).sort((a,b) => b[1] - a[1]);
+  const maxS = Math.max(...entries.map(e => e[1]), 1);
+  const w = 440, rowH = 26, h = entries.length * rowH + 24;
+  const svg1 = `<svg viewBox="0 0 ${w} ${h}" style="width:100%; max-width:520px; height:auto;">
+    ${entries.map(([name, val], i) => {
+      const bw = Math.max(8, (val / maxS) * 230);
+      const y = i * rowH + 8;
+      return `<text x="0" y="${y+14}" fill="currentColor" font-size="11.5">${esc(name.slice(0,22))}</text>
+              <rect x="160" y="${y+2}" width="${bw}" height="16" rx="4" fill="${name === 'Fire & Safety' ? '#ef4444' : '#38bdf8'}"/>
+              <text x="${166+bw}" y="${y+14}" fill="currentColor" font-size="11.5" font-weight="700">${val}</text>`;
+    }).join("")}
+  </svg>`;
+
+  const bands = [
+    ["Under ₹10L", all.filter(p => p.valueKnown && p.valueCr > 0 && p.valueCr < 0.10).length],
+    ["₹10L–₹1Cr", all.filter(p => p.valueKnown && p.valueCr >= 0.10 && p.valueCr < 1).length],
+    ["₹1–₹50Cr", all.filter(p => p.valueKnown && p.valueCr >= 1 && p.valueCr < 50).length],
+    ["₹50Cr+", all.filter(p => p.valueKnown && p.valueCr >= 50).length],
+    ["Undisclosed", all.filter(p => !p.valueKnown || !(p.valueCr > 0)).length],
+  ];
+  const maxB = Math.max(...bands.map(b => b[1]), 1);
+  const svg2 = `<svg viewBox="0 0 440 ${bands.length * 26 + 20}" style="width:100%; max-width:520px; height:auto;">
+    ${bands.map(([name, val], i) => {
+      const bw = Math.max(6, (val / maxB) * 230);
+      const y = i * 26 + 6;
+      return `<text x="0" y="${y+14}" fill="currentColor" font-size="11.5">${esc(name)}</text>
+              <rect x="120" y="${y+2}" width="${bw}" height="16" rx="4" fill="#f59e0b"/>
+              <text x="${126+bw}" y="${y+14}" fill="currentColor" font-size="11.5" font-weight="700">${val}</text>`;
+    }).join("")}
+  </svg>`;
+
+  document.getElementById("chartsContainer").innerHTML = `
+    <div class="small muted"><strong>Projects by Buyer Sector</strong> (${all.length} total)</div>${svg1}
+    <div class="small muted" style="margin-top:10px;"><strong>Value Band Distribution</strong></div>${svg2}
+  `;
+}
+
+function setCalcDays(d) { document.getElementById("cDays").value = d; runCalc(); }
+function runCalc() {
+  const valL = parseFloat(document.getElementById("cVal").value) || 0;
+  const days = parseFloat(document.getElementById("cDays").value) || 0;
+  const rate = parseFloat(document.getElementById("cRate").value) || 0;
+  const margin = parseFloat(document.getElementById("cMargin").value) || 0;
+  const useTreds = document.getElementById("cTreds").checked;
+
+  const grossProfit = valL * (margin / 100);
+  const finCost = useTreds ? (valL * 0.09 * (Math.min(days, 35) / 365)) : (valL * (rate / 100) * (days / 365));
+  const netProfit = grossProfit - finCost;
+  const netMargin = valL > 0 ? (netProfit / valL) * 100 : 0;
+  const cashLockDays = useTreds ? Math.min(days, 35) : days;
+
+  document.getElementById("calcOut").innerHTML = `
+    <div><span>Gross Margin</span><strong>₹${grossProfit.toFixed(2)} L</strong></div>
+    <div><span>Financing / Interest Cost</span><strong style="color:var(--fire);">₹${finCost.toFixed(2)} L</strong></div>
+    <div><span>Net Profit After Interest</span><strong style="color:${netProfit >= 0 ? 'var(--green)' : 'var(--fire)'};">₹${netProfit.toFixed(2)} L (${netMargin.toFixed(1)}%)</strong></div>
+    <div><span>Effective Cash Lock</span><strong>${cashLockDays} days${useTreds ? " (TReDS)" : ""}</strong></div>
+  `;
+}
+
+// =========================================================================
+// ADD AWARD + IMPORT / EXPORT
+// =========================================================================
+function addCustomAward() {
+  const title = document.getElementById("fTitle").value.trim();
+  if (!title) { toast("Project title required."); return; }
+  const valCr = parseFloat(document.getElementById("fValCr").value) || 0;
+  const valText = document.getElementById("fValText").value.trim() || (valCr > 0 ? `₹${valCr} Cr` : "Refer Source");
+  const tags = document.getElementById("fTags").value.split(",").map(s => s.trim()).filter(Boolean);
+  const rec = {
+    id: "cust-" + Date.now(),
+    date: new Date().toISOString().slice(0, 10),
+    mode: document.getElementById("fMode").value,
+    title,
+    client: document.getElementById("fClient").value.trim() || "Not Disclosed in Filing",
+    winner: document.getElementById("fWinner").value.trim() || "TBD",
+    consultant: document.getElementById("fCons").value.trim() || "Direct",
+    valueText: valText,
+    valueCr: valCr,
+    valueKnown: valCr > 0,
+    region: document.getElementById("fRegion").value,
+    buyerSector: document.getElementById("fSector").value,
+    mmrPriority: /mumbai|navi mumbai|thane|mmr|kurla|bhiwandi|raigad/i.test(document.getElementById("fLoc").value),
+    location: document.getElementById("fLoc").value.trim() || "India",
+    supplyTags: tags.length ? tags : ["Custom"],
+    scope: document.getElementById("fScope").value.trim() || title,
+    exclusions: "Verify BOQ & payment terms in official tender doc.",
+    wootzAngle: document.getElementById("fAngle").value.trim() || "Contact buyer/winner via X-Ray.",
+    steelFit: "High",
+    stage: "Added Manually",
+    sourceUrl: document.getElementById("fUrl").value.trim(),
+  };
+  state.customAwards.unshift(rec);
+  lsSet("wootz_custom_awards", state.customAwards);
+  ["fTitle","fClient","fWinner","fCons","fValText","fValCr","fLoc","fTags","fUrl","fScope","fAngle"].forEach(id => document.getElementById(id).value = "");
+  refreshAll();
+  toast("Custom award added!");
+}
+
+function downloadBlob(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+}
+
+function csvCell(v) {
+  const s = String(v == null ? "" : v).replace(/\r?\n/g, " ");
+  return '"' + s.replace(/"/g, '""') + '"';
+}
+
+function toProjectsCsv(list) {
+  const cols = ["id","date","mode","title","client","winner","consultant","buyerSector","region","location","valueText","valueCr","stage","steelFit","supplyTags","scope","exclusions","wootzAngle","sourceUrl","_origin"];
+  const rows = [cols.join(",")];
+  list.forEach(p => rows.push(cols.map(c => csvCell(Array.isArray(p[c]) ? p[c].join(";") : p[c])).join(",")));
+  return rows.join("\n");
+}
+
+function exportFilteredCsv() {
+  const list = getFilteredProjects();
+  downloadBlob(toProjectsCsv(list), `wootz-filtered-${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8");
+  toast(`Exported ${list.length} filtered rows.`);
+}
+
+function exportAllCsv() {
+  const list = getAllProjects();
+  downloadBlob(toProjectsCsv(list), `wootz-all-projects-${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8");
+  toast(`Exported ${list.length} total rows.`);
+}
+
+function exportCrmCsv() {
+  const cols = ["company","project","stage","valCr","contact","channel","notes"];
+  const rows = [cols.join(","), ...state.crm.map(l => cols.map(c => csvCell(l[c])).join(","))];
+  downloadBlob(rows.join("\n"), `wootz-crm-${new Date().toISOString().slice(0,10)}.csv`, "text/csv;charset=utf-8");
+  toast("CRM CSV downloaded.");
+}
+
+function exportAllJson() {
+  const payload = {
+    exportedAt: new Date().toISOString(),
+    shortlist: state.shortlist,
+    customAwards: state.customAwards,
+    crm: state.crm,
+    fireStatus: state.fireStatus,
+    checklist: state.checklist,
+  };
+  downloadBlob(JSON.stringify(payload, null, 2), `wootz-backup-${new Date().toISOString().slice(0,10)}.json`, "application/json");
+  toast("Full JSON backup saved!");
+}
+
+function handleImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      if (file.name.endsWith(".json")) {
+        const obj = JSON.parse(reader.result);
+        if (Array.isArray(obj)) {
+          state.customAwards = [...obj, ...state.customAwards];
+        } else if (Array.isArray(obj.items)) {
+          state.autoCache = { lastUpdated: obj.lastUpdated || "Imported", items: obj.items };
+          lsSet("wootz_auto_cache", state.autoCache);
+        } else {
+          if (Array.isArray(obj.customAwards)) state.customAwards = obj.customAwards;
+          if (Array.isArray(obj.crm)) state.crm = obj.crm;
+          if (Array.isArray(obj.shortlist)) state.shortlist = obj.shortlist;
+          if (obj.fireStatus) state.fireStatus = obj.fireStatus;
+          if (obj.checklist) state.checklist = obj.checklist;
+          lsSet("wootz_crm", state.crm);
+          lsSet("wootz_shortlist", state.shortlist);
+          lsSet("wootz_fire_status", state.fireStatus);
+          lsSet("wootz_checklist", state.checklist);
+        }
+        lsSet("wootz_custom_awards", state.customAwards);
+      } else {
+        const lines = reader.result.split(/\r?\n/).filter(Boolean);
+        const headers = parseCsvLine(lines[0]).map(h => h.trim());
+        const imported = lines.slice(1).map((ln, idx) => {
+          const vals = parseCsvLine(ln);
+          const row = {};
+          headers.forEach((h, i) => row[h] = (vals[i] || "").trim());
+          return {
+            id: row.id || ("csv-" + Date.now() + "-" + idx),
+            date: row.date || new Date().toISOString().slice(0,10),
+            mode: row.mode || "steel",
+            title: row.title || "Imported Award",
+            client: row.client || "Not Disclosed in Filing",
+            winner: row.winner || "Verify",
+            consultant: row.consultant || "CSV Import",
+            buyerSector: row.buyerSector || "Infra / Bridges / Roads",
+            region: row.region || "India",
+            location: row.location || "India",
+            valueText: row.valueText || "Refer Source",
+            valueCr: parseFloat(row.valueCr) || 0,
+            valueKnown: (parseFloat(row.valueCr) || 0) > 0,
+            stage: row.stage || "Imported",
+            steelFit: row.steelFit || "High",
+            supplyTags: (row.supplyTags || "").split(";").map(x => x.trim()).filter(Boolean),
+            scope: row.scope || row.title || "",
+            exclusions: row.exclusions || "Verify in source.",
+            wootzAngle: row.wootzAngle || "Review and add to CRM.",
+            sourceUrl: row.sourceUrl || ""
+          };
+        });
+        state.customAwards = [...imported, ...state.customAwards];
+        lsSet("wootz_custom_awards", state.customAwards);
+      }
+      refreshAll();
+      toast("Import successful!");
+    } catch (err) {
+      toast("Import failed: " + err.message);
+    }
+    e.target.value = "";
+  };
+  reader.readAsText(file);
+}
+
+function refreshAll() {
+  renderProjects();
+  renderCrm();
+  renderCharts();
+  updateKpis();
+}
+
+// =========================================================================
+// BOOT
+// =========================================================================
+document.getElementById("pitchLang").value = state.lang;
+renderDirectories();
+buildPitch();
+runCalc();
+refreshAll();
+// Automatically attempt loading fresh ./data.json on every visit
+syncLiveFeed(false);
+</script>
+</body>
+</html>
